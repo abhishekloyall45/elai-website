@@ -1,0 +1,19 @@
+# dependencies
+node_modules/
+
+# next.js
+.next/
+out/
+
+# database (contains seeded data + admin credentials; recreate with `node scripts/seed.mjs`)
+data/
+
+# misc
+*.log
+.DS_Store
+.env
+.env*.local
+.vercel
+
+# playwright artifacts
+.playwright-mcp/

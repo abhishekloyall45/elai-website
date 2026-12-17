@@ -1,0 +1,46 @@
+import Link from 'next/link';
+
+export default function Footer({ settings }) {
+  return (
+    <footer className="footer">
+      <div className="container">
+        <div className="footer-grid">
+          <div>
+            <div className="brand" style={{ marginBottom: 14 }}>ELAI<span className="dot">.</span></div>
+            <p style={{ color: 'var(--text-dim)', maxWidth: 340, fontSize: '0.95rem' }}>
+              {settings.tagline || "The world's only end-to-end satellite crop intelligence platform."}
+            </p>
+            <div style={{ display: 'flex', gap: 14, marginTop: 18 }}>
+              {settings.linkedin_url && <a href={settings.linkedin_url} target="_blank" rel="noopener noreferrer" style={{ display: 'inline' }}>LinkedIn ↗</a>}
+              {settings.youtube_url && <a href={settings.youtube_url} target="_blank" rel="noopener noreferrer" style={{ display: 'inline' }}>YouTube ↗</a>}
+            </div>
+          </div>
+          <div>
+            <h4>Platform</h4>
+            <Link href="/#impact">Impact</Link>
+            <Link href="/app">The App</Link>
+            <Link href="/ai-platform">AI Platform</Link>
+            <Link href="/enterprise">Enterprise</Link>
+          </div>
+          <div>
+            <h4>Company</h4>
+            <Link href="/news">What&apos;s New</Link>
+            <Link href="/contact">Contact</Link>
+            <Link href="/privacy">Privacy Policy</Link>
+            <Link href="/terms">Terms of Use</Link>
+            <Link href="/admin">Admin</Link>
+          </div>
+          <div>
+            <h4>Get in touch</h4>
+            <a href={`mailto:${settings.contact_email || 'info@elai.app'}`}>✉️ {settings.contact_email || 'info@elai.app'}</a>
+            <span style={{ color: 'var(--text-faint)', fontSize: '0.9rem' }}>{settings.company_name || 'ELAI Agritech Pvt. Ltd.'}</span>
+          </div>
+        </div>
+        <div className="footer-bottom">
+          <span>{settings.copyright || '© 2020 ELAI Agritech Pvt. Ltd. All rights reserved.'}</span>
+          <span>Field to fryer. One source of truth.</span>
+        </div>
+      </div>
+    </footer>
+  );
+}
