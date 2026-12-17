@@ -70,4 +70,3 @@ The app uses SQLite, which requires a persistent filesystem — deploy to a plat
 ## License
 
 Private / all rights reserved.
-<!-- deploy test 2026-12-17T17:33:04.3924579+05:30 -->
