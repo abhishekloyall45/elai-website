@@ -1,4 +1,5 @@
 import { setSetting } from '../../../lib/db.mjs';
+import { readOnlyResponse, isWritable } from '../../../lib/api-guard';
 
 const ALLOWED_GROUPS = ['Brand & Hero', 'SEO & AEO', 'Contact & Social'];
 const ALLOWED_KEYS = new Set([
@@ -12,6 +13,7 @@ export async function POST(req) {
   if (!ALLOWED_GROUPS.includes(group) || typeof values !== 'object') {
     return Response.json({ ok: false, error: 'Invalid request' }, { status: 400 });
   }
+  if (!isWritable()) return readOnlyResponse();
   let count = 0;
   for (const [key, value] of Object.entries(values)) {
     if (ALLOWED_KEYS.has(key)) {
