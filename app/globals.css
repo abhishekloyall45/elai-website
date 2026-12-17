@@ -55,8 +55,10 @@ img { max-width: 100%; display: block; }
   border-bottom: 1px solid var(--border);
 }
 .nav-inner { width: min(1280px, 94vw); margin-inline: auto; display: flex; align-items: center; gap: 28px; }
-.brand { font-family: var(--font-display); font-weight: 700; font-size: 1.35rem; letter-spacing: 0.14em; }
+.brand { font-family: var(--font-display); font-weight: 700; font-size: 1.35rem; letter-spacing: 0.14em; display: inline-flex; align-items: center; }
 .brand .dot { color: var(--green); }
+.brand-logo { height: 34px; width: auto; display: block; }
+.brand-wordmark { height: 22px; width: auto; display: block; margin-left: 8px; }
 .nav-links { display: flex; gap: 4px; margin-left: auto; align-items: center; }
 .nav-links a { padding: 8px 14px; border-radius: 999px; font-size: 0.9rem; color: var(--text-dim); transition: color .2s, background .2s; }
 .nav-links a:hover, .nav-links a:focus-visible { color: var(--text); background: rgba(61,220,132,0.1); }

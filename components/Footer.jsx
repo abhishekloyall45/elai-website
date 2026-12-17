@@ -6,7 +6,10 @@ export default function Footer({ settings }) {
       <div className="container">
         <div className="footer-grid">
           <div>
-            <div className="brand" style={{ marginBottom: 14 }}>ELAI<span className="dot">.</span></div>
+            <div className="brand" style={{ marginBottom: 14 }}>
+              <img src="/brand/elai-logo.png" alt="ELAI logo" className="brand-logo" />
+              <img src="/brand/elai-wordmark.png" alt="ELAI" className="brand-wordmark" />
+            </div>
             <p style={{ color: 'var(--text-dim)', maxWidth: 340, fontSize: '0.95rem' }}>
               {settings.tagline || "The world's only end-to-end satellite crop intelligence platform."}
             </p>

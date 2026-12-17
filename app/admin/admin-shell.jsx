@@ -26,7 +26,10 @@ export default function AdminShell({ active, children }) {
   return (
     <div className="admin-shell">
       <aside className="admin-side">
-        <Link href="/" className="brand">ELAI<span className="dot">.</span></Link>
+        <Link href="/" className="brand">
+          <img src="/brand/elai-logo.png" alt="ELAI logo" className="brand-logo" />
+          <img src="/brand/elai-wordmark.png" alt="ELAI" className="brand-wordmark" />
+        </Link>
         <nav className="admin-nav" aria-label="Admin">
           {LINKS.map((l) => (
             <Link key={l.href} href={l.href} className={active === l.href.replace('/admin', '') || active === l.href ? 'active' : ''}>

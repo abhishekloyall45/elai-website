@@ -11,7 +11,8 @@ export default function Nav({ links, cta }) {
     <header className="nav">
       <div className="nav-inner">
         <Link href="/" className="brand" onClick={() => setOpen(false)}>
-          ELAI<span className="dot">.</span>
+          <img src="/brand/elai-logo.png" alt="ELAI logo" className="brand-logo" />
+          <img src="/brand/elai-wordmark.png" alt="ELAI" className="brand-wordmark" />
         </Link>
         <button
           className="nav-burger"
