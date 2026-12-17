@@ -133,11 +133,11 @@ export default function AppPage() {
 
         {/* CTA */}
         <section className="section" style={{ background: 'var(--bg-2)' }}>
-          <div className="container" style={{ textAlign: 'center' }}>
+          <div className="container section-cta">
             <p className="section-eyebrow reveal">Free early access — open now</p>
-            <h2 className="reveal" style={{ marginInline: 'auto' }}>Enrol your farm in minutes.</h2>
-            <p className="section-sub reveal" style={{ marginInline: 'auto' }}>Full satellite coverage from sowing through to harvest, on the platform already validated across potato, onion, rice and maize.</p>
-            <div style={{ marginTop: 32 }} className="reveal">
+            <h2 className="reveal">Enrol your farm in minutes.</h2>
+            <p className="section-sub reveal">Full satellite coverage from sowing through to harvest, on the platform already validated across potato, onion, rice and maize.</p>
+            <div className="cta-actions reveal">
               <a href="/contact" className="btn btn-primary">Register for a free demo →</a>
             </div>
           </div>

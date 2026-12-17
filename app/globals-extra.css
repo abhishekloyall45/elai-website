@@ -26,6 +26,9 @@
   -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
 }
 .page-hero .lead { max-width: 680px; margin: 0 auto; color: var(--text-dim); font-size: clamp(1rem, 1.8vw, 1.2rem); }
+.page-hero .hero-eyebrow { animation: fadeUp 0.9s 0.1s both; }
+.page-hero h1 { animation: fadeUp 0.9s 0.25s both; }
+.page-hero .lead { animation: fadeUp 0.9s 0.4s both; }
 
 /* ---------- prose (CMS pages, news articles) ---------- */
 .prose { max-width: 760px; margin: 0 auto; }
@@ -35,6 +38,7 @@
 .prose ul, .prose ol { color: var(--text-dim); margin: 0 0 20px 22px; }
 .prose li { margin-bottom: 8px; }
 .prose a { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
+.prose-date { color: var(--text-faint); font-size: 0.85rem; margin-bottom: 24px; }
 
 /* ---------- FAQ accordion ---------- */
 .faq-list { max-width: 760px; margin: 48px auto 0; display: flex; flex-direction: column; gap: 12px; }
@@ -101,6 +105,7 @@
 .plan-card:hover { transform: translateY(-6px); border-color: var(--border-strong); }
 .plan-card.featured { border-color: var(--green); background: linear-gradient(170deg, rgba(61,220,132,0.07), var(--surface)); }
 .plan-card .plan-name { font-family: var(--font-display); font-weight: 700; font-size: 1.2rem; }
+.plan-card .btn { align-self: flex-start; }
 .plan-card .plan-price { font-family: var(--font-display); font-size: 2rem; font-weight: 700; color: var(--green); }
 .plan-card .plan-price span { font-size: 0.9rem; color: var(--text-faint); font-weight: 400; }
 .plan-card ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; color: var(--text-dim); font-size: 0.95rem; flex: 1; }

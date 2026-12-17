@@ -55,7 +55,7 @@ export default async function NewsArticlePage({ params }) {
       >
         <section className="section">
           <div className="container prose">
-            <p style={{ color: 'var(--text-faint)', fontSize: '0.85rem' }}>
+            <p className="prose-date">
               <time dateTime={post.published_at}>
                 {new Date(post.published_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}
               </time>

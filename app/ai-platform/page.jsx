@@ -95,10 +95,10 @@ export default function AiPlatformPage() {
 
         {/* CTA */}
         <section className="section" style={{ background: 'var(--bg-2)' }}>
-          <div className="container" style={{ textAlign: 'center' }}>
-            <h2 className="reveal" style={{ marginInline: 'auto' }}>One brain. Every field. Every season.</h2>
-            <p className="section-sub reveal" style={{ marginInline: 'auto' }}>This is what no other platform on Earth puts in one place.</p>
-            <div style={{ marginTop: 32 }} className="reveal">
+          <div className="container section-cta">
+            <h2 className="reveal">One brain. Every field. Every season.</h2>
+            <p className="section-sub reveal">This is what no other platform on Earth puts in one place.</p>
+            <div className="cta-actions reveal">
               <a href="/contact" className="btn btn-primary">Try It Now →</a>
             </div>
           </div>

@@ -120,7 +120,7 @@ export default function EnterprisePage() {
                 <div className="plan-name">{p.name}</div>
                 <div className="plan-price">{p.price} <span>/ {p.unit}</span></div>
                 <ul>{p.features.map((f) => <li key={f}>{f}</li>)}</ul>
-                <a href={p.cta.href} className={`btn ${p.featured ? 'btn-primary' : 'btn-ghost'} btn-sm`} style={{ alignSelf: 'flex-start' }}>{p.cta.label}</a>
+                <a href={p.cta.href} className={`btn ${p.featured ? 'btn-primary' : 'btn-ghost'} btn-sm`}>{p.cta.label}</a>
               </div>
             ))}
           </div>
@@ -129,9 +129,9 @@ export default function EnterprisePage() {
 
       {/* CTA */}
       <section className="section" style={{ background: 'var(--bg-2)' }}>
-        <div className="container" style={{ textAlign: 'center' }}>
-          <h2 className="reveal" style={{ marginInline: 'auto' }}>Deployed with your team. Not handed over as a login.</h2>
-          <div style={{ marginTop: 32 }} className="reveal">
+        <div className="container section-cta">
+          <h2 className="reveal">Deployed with your team. Not handed over as a login.</h2>
+          <div className="cta-actions reveal">
             <a href="/contact" className="btn btn-primary">Book an enterprise demo →</a>
           </div>
         </div>
