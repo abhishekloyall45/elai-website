@@ -17,3 +17,5 @@ data/
 
 # playwright artifacts
 .playwright-mcp/
+.vercel
+.env*
