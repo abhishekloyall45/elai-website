@@ -1,6 +1,8 @@
 import './globals.css';
 import './globals-extra.css';
+import './chat-widget.css';
 import { getSettings } from '../lib/db.mjs';
+import ChatWidget from '../components/ChatWidget.jsx';
 
 export async function generateMetadata() {
   const s = getSettings();
@@ -38,7 +40,7 @@ export default function RootLayout({ children }) {
           rel="stylesheet"
         />
       </head>
-      <body>{children}</body>
+      <body>{children}<ChatWidget /></body>
     </html>
   );
 }

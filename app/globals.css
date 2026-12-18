@@ -258,3 +258,4 @@ img { max-width: 100%; display: block; }
 .login-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
 .login-card { width: min(400px, 100%); border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); padding: 40px; }
 .login-card h1 { font-size: 1.5rem; margin-bottom: 24px; text-align: center; }
+.login-brand { display: flex; align-items: center; justify-content: center; margin-bottom: 20px; }

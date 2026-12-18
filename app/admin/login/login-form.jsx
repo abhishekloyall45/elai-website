@@ -36,6 +36,12 @@ export default function LoginForm() {
   return (
     <div className="login-wrap">
       <form className="login-card form" onSubmit={submit}>
+        <div className="login-brand">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/brand/elai-logo.png" alt="ELAI logo" className="brand-logo" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/brand/elai-wordmark.png" alt="ELAI" className="brand-wordmark" />
+        </div>
         <h1>ELAI <span style={{ color: 'var(--green)' }}>Admin</span></h1>
         {error && <div className="form-msg err" role="alert">{error}</div>}
         <div>

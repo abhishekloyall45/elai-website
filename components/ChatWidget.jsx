@@ -1,0 +1,114 @@
+'use client';
+import { useEffect, useRef, useState } from 'react';
+
+const WELCOME = {
+  reply:
+    'Hi! I\u2019m the ELAI assistant. Ask me about the platform, pricing, crops we cover, enrolment or the app.',
+  suggestions: ['What is ELAI?', 'How much does it cost?', 'Which crops do you cover?', 'How do I enrol my farm?'],
+};
+
+let nextId = 1;
+
+export default function ChatWidget() {
+  const [open, setOpen] = useState(false);
+  const [messages, setMessages] = useState([{ id: 0, from: 'bot', ...WELCOME }]);
+  const [input, setInput] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [unread, setUnread] = useState(0);
+  const listRef = useRef(null);
+  const inputRef = useRef(null);
+  const openedOnce = useRef(false);
+
+  useEffect(() => {
+    if (open && listRef.current) listRef.current.scrollTop = listRef.current.scrollHeight;
+    if (open) {
+      setUnread(0);
+      if (!openedOnce.current) { openedOnce.current = true; inputRef.current?.focus(); }
+    }
+  }, [open, messages, busy]);
+
+  async function send(text) {
+    const msg = String(text || '').trim();
+    if (!msg || busy) return;
+    setInput('');
+    setMessages((m) => [...m, { id: nextId++, from: 'user', reply: msg }]);
+    setBusy(true);
+    try {
+      const res = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: msg }),
+      });
+      const data = await res.json();
+      const reply = data.ok ? data.reply : 'Sorry — something went wrong. Please try again.';
+      setMessages((m) => [...m, { id: nextId++, from: 'bot', reply, link: data.link, linkLabel: data.linkLabel, suggestions: data.suggestions }]);
+      if (!open) setUnread((u) => u + 1);
+    } catch {
+      setMessages((m) => [...m, { id: nextId++, from: 'bot', reply: 'Network error — please try again.' }]);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  function onSubmit(e) {
+    e.preventDefault();
+    send(input);
+  }
+
+  return (
+    <div className={`chat-widget${open ? ' open' : ''}`}>
+      {open && (
+        <div className="chat-panel" role="dialog" aria-label="ELAI chat assistant">
+          <div className="chat-head">
+            <span className="chat-head-title">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/brand/elai-logo.png" alt="" className="chat-head-logo" />
+              ELAI Assistant
+            </span>
+            <button className="chat-close" onClick={() => setOpen(false)} aria-label="Close chat">✕</button>
+          </div>
+          <div className="chat-messages" ref={listRef} aria-live="polite">
+            {messages.map((m) => (
+              <div key={m.id} className={`chat-msg ${m.from}`}>
+                <div className="chat-bubble">
+                  {m.reply}
+                  {m.link && m.linkLabel && (
+                    <a href={m.link} className="chat-link">{m.linkLabel}</a>
+                  )}
+                </div>
+              </div>
+            ))}
+            {busy && (
+              <div className="chat-msg bot">
+                <div className="chat-bubble typing" aria-label="Assistant is typing">
+                  <span /><span /><span />
+                </div>
+              </div>
+            )}
+          </div>
+          {messages[messages.length - 1]?.suggestions && (
+            <div className="chat-suggestions">
+              {messages[messages.length - 1].suggestions.map((s) => (
+                <button key={s} className="chat-chip" onClick={() => send(s)} disabled={busy}>{s}</button>
+              ))}
+            </div>
+          )}
+          <form className="chat-input-row" onSubmit={onSubmit}>
+            <input
+              ref={inputRef}
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              placeholder="Ask about ELAI…"
+              aria-label="Message"
+              maxLength={500}
+            />
+            <button className="chat-send" type="submit" disabled={busy || !input.trim()} aria-label="Send">➤</button>
+          </form>
+        </div>
+      )}
+      <button className="chat-toggle" onClick={() => setOpen((o) => !o)} aria-label={open ? 'Close chat' : 'Open chat'}>
+        {open ? '✕' : unread > 0 ? `💬 ${unread}` : '💬'}
+      </button>
+    </div>
+  );
+}
