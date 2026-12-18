@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 
 const WELCOME = {
   reply:
-    'Hi! I\u2019m the ELAI assistant. Ask me about the platform, pricing, crops we cover, enrolment or the app.',
+    'Hi! I\u2019m the ELAI AI assistant. Ask me anything — I answer from the ELAI website content, and if something isn\u2019t covered I can connect you to our sales team.',
   suggestions: ['What is ELAI?', 'How much does it cost?', 'Which crops do you cover?', 'How do I enrol my farm?'],
 };
 
@@ -40,8 +40,11 @@ export default function ChatWidget() {
         body: JSON.stringify({ message: msg }),
       });
       const data = await res.json();
-      const reply = data.ok ? data.reply : 'Sorry — something went wrong. Please try again.';
-      setMessages((m) => [...m, { id: nextId++, from: 'bot', reply, link: data.link, linkLabel: data.linkLabel, suggestions: data.suggestions }]);
+      const isFallback = data.fallback === true;
+      const reply = data.ok
+        ? data.reply
+        : 'As per my knowledge this answer is not available but I can make you connect to our sales team.';
+      setMessages((m) => [...m, { id: nextId++, from: 'bot', reply, link: data.link, linkLabel: data.linkLabel, suggestions: data.suggestions, fallback: isFallback }]);
       if (!open) setUnread((u) => u + 1);
     } catch {
       setMessages((m) => [...m, { id: nextId++, from: 'bot', reply: 'Network error — please try again.' }]);
@@ -63,13 +66,14 @@ export default function ChatWidget() {
             <span className="chat-head-title">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/brand/elai-logo.png" alt="" className="chat-head-logo" />
-              ELAI Assistant
+              ELAI AI Assistant
+              <span className="chat-ai-badge">AI</span>
             </span>
             <button className="chat-close" onClick={() => setOpen(false)} aria-label="Close chat">✕</button>
           </div>
           <div className="chat-messages" ref={listRef} aria-live="polite">
             {messages.map((m) => (
-              <div key={m.id} className={`chat-msg ${m.from}`}>
+              <div key={m.id} className={`chat-msg ${m.from}${m.fallback ? ' fallback' : ''}`}>
                 <div className="chat-bubble">
                   {m.reply}
                   {m.link && m.linkLabel && (

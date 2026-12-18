@@ -22,6 +22,8 @@
 .chat-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border-bottom: 1px solid var(--border); background: rgba(61,220,132,0.05); }
 .chat-head-title { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 700; font-size: 1rem; }
 .chat-head-logo { height: 22px; width: auto; display: block; }
+.chat-ai-badge { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.12em; color: #04140b; background: var(--lime); border-radius: 999px; padding: 3px 8px; }
+.chat-msg.fallback .chat-bubble { border-color: rgba(255,200,87,0.45); background: rgba(255,200,87,0.07); }
 .chat-close { background: none; border: none; color: var(--text-dim); font-size: 1rem; padding: 6px 8px; border-radius: 8px; transition: color .2s, background .2s; }
 .chat-close:hover { color: var(--text); background: rgba(255,255,255,0.06); }
 
