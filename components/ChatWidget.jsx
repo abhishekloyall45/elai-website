@@ -13,6 +13,8 @@ const INACTIVITY_PROMPTS = [
   'Still thinking? I can answer questions about ELAI\u2019s platform, coverage or how it works.',
 ];
 
+const AUTO_OPEN_PROMPT = 'Hi! I noticed you\u2019ve been quiet. I\u2019m the ELAI AI assistant — how can I help you today?';
+
 let nextId = 1;
 
 export default function ChatWidget() {
@@ -26,6 +28,8 @@ export default function ChatWidget() {
   const openedOnce = useRef(false);
   const inactivityTimer = useRef(null);
   const promptCount = useRef(0);
+  const autoOpened = useRef(false);
+  const activityListener = useRef(null);
 
   const clearInactivityTimer = useCallback(() => {
     if (inactivityTimer.current) {
@@ -36,16 +40,41 @@ export default function ChatWidget() {
 
   const scheduleInactivityPrompt = useCallback(() => {
     clearInactivityTimer();
-    if (!open || busy) return;
+    if (busy) return;
     inactivityTimer.current = setTimeout(() => {
-      if (promptCount.current >= INACTIVITY_PROMPTS.length) return;
-      const prompt = INACTIVITY_PROMPTS[promptCount.current];
-      promptCount.current += 1;
-      setMessages((m) => [...m, { id: nextId++, from: 'bot', reply: prompt, suggestions: WELCOME.suggestions }]);
-      if (!open) setUnread((u) => u + 1);
+      // Auto-open the chat if it's closed and user has been inactive.
+      if (!open && !autoOpened.current) {
+        autoOpened.current = true;
+        setOpen(true);
+        setMessages((m) => [...m, { id: nextId++, from: 'bot', reply: AUTO_OPEN_PROMPT, suggestions: WELCOME.suggestions }]);
+        if (!open) setUnread((u) => u + 1);
+        return;
+      }
+      // If open, send inactivity prompts.
+      if (open && promptCount.current < INACTIVITY_PROMPTS.length) {
+        const prompt = INACTIVITY_PROMPTS[promptCount.current];
+        promptCount.current += 1;
+        setMessages((m) => [...m, { id: nextId++, from: 'bot', reply: prompt, suggestions: WELCOME.suggestions }]);
+        if (!open) setUnread((u) => u + 1);
+      }
       scheduleInactivityPrompt();
     }, 10000);
   }, [open, busy, clearInactivityTimer]);
+
+  // Track user activity (mouse, keyboard, scroll, touch) to reset the timer.
+  useEffect(() => {
+    const handleActivity = () => {
+      clearInactivityTimer();
+      scheduleInactivityPrompt();
+    };
+    const events = ['mousedown', 'mousemove', 'keydown', 'scroll', 'touchstart', 'click'];
+    events.forEach((ev) => window.addEventListener(ev, handleActivity, { passive: true }));
+    activityListener.current = () => events.forEach((ev) => window.removeEventListener(ev, handleActivity));
+    return () => {
+      events.forEach((ev) => window.removeEventListener(ev, handleActivity));
+      clearInactivityTimer();
+    };
+  }, [clearInactivityTimer, scheduleInactivityPrompt]);
 
   useEffect(() => {
     if (open && listRef.current) listRef.current.scrollTop = listRef.current.scrollHeight;
