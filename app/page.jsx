@@ -294,29 +294,30 @@ export default async function Home() {
 /** Decorative SVG field pattern used when a case study has no image */
 function FieldPattern({ crop, region }) {
   return (
-    <svg viewBox="0 0 400 300" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" aria-hidden="true"
-      style={{ position: 'absolute', inset: 0 }}>
-      <defs>
-        <radialGradient id="fg" cx="70%" cy="30%">
-          <stop offset="0%" stopColor="rgba(61,220,132,0.25)" />
-          <stop offset="100%" stopColor="transparent" />
-        </radialGradient>
-      </defs>
-      <rect width="400" height="300" fill="url(#fg)" />
-      {Array.from({ length: 12 }).map((_, i) => (
-        <line key={i} x1={200 + (i - 6) * 8} y1={110} x2={200 + (i - 6) * 90} y2={320}
-          stroke="rgba(61,220,132,0.18)" strokeWidth="1" />
-      ))}
-      {Array.from({ length: 6 }).map((_, i) => (
-        <line key={`h${i}`} x1="0" y1={130 + i * i * 8 + i * 14} x2="400" y2={130 + i * i * 8 + i * 14}
-          stroke="rgba(61,220,132,0.10)" strokeWidth="1" />
-      ))}
-      <circle cx="290" cy="70" r="26" fill="none" stroke="rgba(184,243,107,0.5)" strokeWidth="1.5" strokeDasharray="4 5" />
-      <circle cx="290" cy="70" r="4" fill="#b8f36b" />
-      <rect x="0" y="250" width="400" height="50" fill="rgba(6,10,8,0.7)" />
-      <text x="24" y="280" fill="rgba(157,179,166,0.9)" fontSize="13" fontFamily="monospace" letterSpacing="2">
+    <>
+      <svg viewBox="0 0 400 300" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" aria-hidden="true"
+        style={{ position: 'absolute', inset: 0 }}>
+        <defs>
+          <radialGradient id="fg" cx="70%" cy="30%">
+            <stop offset="0%" stopColor="rgba(61,220,132,0.25)" />
+            <stop offset="100%" stopColor="transparent" />
+          </radialGradient>
+        </defs>
+        <rect width="400" height="300" fill="url(#fg)" />
+        {Array.from({ length: 12 }).map((_, i) => (
+          <line key={i} x1={200 + (i - 6) * 8} y1={110} x2={200 + (i - 6) * 90} y2={320}
+            stroke="rgba(61,220,132,0.18)" strokeWidth="1" />
+        ))}
+        {Array.from({ length: 6 }).map((_, i) => (
+          <line key={`h${i}`} x1="0" y1={130 + i * i * 8 + i * 14} x2="400" y2={130 + i * i * 8 + i * 14}
+            stroke="rgba(61,220,132,0.10)" strokeWidth="1" />
+        ))}
+        <circle cx="290" cy="70" r="26" fill="none" stroke="rgba(184,243,107,0.5)" strokeWidth="1.5" strokeDasharray="4 5" />
+        <circle cx="290" cy="70" r="4" fill="#b8f36b" />
+      </svg>
+      <div className="field-pattern-label">
         {(crop || 'FIELD').toUpperCase()} · {(region || '').toUpperCase()}
-      </text>
-    </svg>
+      </div>
+    </>
   );
 }

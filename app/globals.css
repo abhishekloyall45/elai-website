@@ -154,6 +154,7 @@ img { max-width: 100%; display: block; }
 .case-quote cite { display: block; margin-top: 6px; font-style: normal; color: var(--text-faint); font-size: 0.82rem; }
 .case-visual { position: relative; min-height: 280px; background: radial-gradient(circle at 70% 30%, rgba(61,220,132,0.18), transparent 60%), var(--surface-2); display: flex; align-items: center; justify-content: center; overflow: hidden; }
 .case-visual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.85; }
+.field-pattern-label { position: absolute; bottom: 18px; left: 18px; z-index: 2; font-family: monospace; font-size: 0.82rem; letter-spacing: 0.12em; color: rgba(157,179,166,0.9); text-transform: uppercase; }
 .case-status { position: absolute; top: 16px; right: 16px; z-index: 2; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; padding: 6px 14px; border-radius: 999px; }
 .case-status.proven { background: rgba(61,220,132,0.15); color: var(--green); border: 1px solid rgba(61,220,132,0.4); }
 .case-status.onboarding { background: rgba(255,200,87,0.12); color: var(--amber); border: 1px solid rgba(255,200,87,0.4); }
