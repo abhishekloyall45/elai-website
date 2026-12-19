@@ -49,13 +49,28 @@ export default function ChatWidget() {
       const reply = data.ok
         ? data.reply
         : 'As per my knowledge this answer is not available but I can make you connect to our sales team.';
-      setMessages((m) => [...m, { id: nextId++, from: 'bot', reply, link: data.link, linkLabel: data.linkLabel, suggestions: data.suggestions, fallback: isFallback, source: data.source, didYouMean: data.didYouMean }]);
+      // When the spelling was ambiguous, hold the answer back: show the
+      // "Did you mean" chips first and reveal the reply only after the
+      // user confirms (confirmDyd) or dismisses them.
+      const pending = Array.isArray(data.didYouMean) && data.didYouMean.length > 0;
+      setMessages((m) => [...m, { id: nextId++, from: 'bot', reply, link: data.link, linkLabel: data.linkLabel, suggestions: data.suggestions, fallback: isFallback, source: data.source, didYouMean: pending ? data.didYouMean : undefined, confirmed: !pending }]);
       if (!open) setUnread((u) => u + 1);
     } catch {
       setMessages((m) => [...m, { id: nextId++, from: 'bot', reply: 'Network error — please try again.' }]);
     } finally {
       setBusy(false);
     }
+  }
+
+  // User responded to a "Did you mean" prompt: reveal the held answer, or
+  // re-ask with the corrected word when they picked a suggestion.
+  function confirmDyd(id, correctedWord) {
+    if (correctedWord) {
+      setMessages((m) => m.map((msg) => (msg.id === id ? { ...msg, confirmed: true } : msg)));
+      send(correctedWord);
+      return;
+    }
+    setMessages((m) => m.map((msg) => (msg.id === id ? { ...msg, confirmed: true } : msg)));
   }
 
   function markFeedback(id, value) {
@@ -82,9 +97,29 @@ export default function ChatWidget() {
           </div>
           <div className="chat-messages" ref={listRef} aria-live="polite">
             {messages.map((m) => (
-              <div key={m.id} className={`chat-msg ${m.from}${m.fallback ? ' fallback' : ''}`}>
+              <div key={m.id} className={`chat-msg ${m.from}${m.fallback ? ' fallback' : ''}${m.didYouMean?.length > 0 && !m.confirmed ? ' pending-dyd' : ''}`}>
                 <div className="chat-bubble">
-                  {m.reply}
+                  {m.didYouMean?.length > 0 && !m.confirmed ? (
+                    <span className="chat-dyd-prompt">
+                      Did you mean{' '}
+                      {m.didYouMean.map((c, i) => (
+                        <span key={`${c.from}-${c.to}`}>
+                          {i > 0 && ' or '}
+                          <button
+                            className="chat-chip chat-chip-dyd"
+                            onClick={() => confirmDyd(m.id, c.to)}
+                            disabled={busy}
+                            title={`You typed "${c.from}"`}
+                          >
+                            {c.to}
+                          </button>
+                        </span>
+                      ))}
+                      ? <button className="chat-chip chat-dyd-no" onClick={() => confirmDyd(m.id, null)} disabled={busy}>No, answer as-is</button>
+                    </span>
+                  ) : (
+                    m.reply
+                  )}
                   {m.link && m.linkLabel && (
                     <a href={m.link} className="chat-link">{m.linkLabel}</a>
                   )}
@@ -114,22 +149,6 @@ export default function ChatWidget() {
               </div>
             )}
           </div>
-          {messages[messages.length - 1]?.didYouMean?.length > 0 && (
-            <div className="chat-didyoumean" role="status">
-              <span className="chat-dyd-label">Did you mean</span>
-              {messages[messages.length - 1].didYouMean.map((c) => (
-                <button
-                  key={`${c.from}-${c.to}`}
-                  className="chat-chip chat-chip-dyd"
-                  onClick={() => send(c.to)}
-                  disabled={busy}
-                  title={`You typed "${c.from}"`}
-                >
-                  {c.to}
-                </button>
-              ))}
-            </div>
-          )}
           {messages[messages.length - 1]?.suggestions && (
             <div className="chat-suggestions">
               {messages[messages.length - 1].suggestions.map((s) => (
