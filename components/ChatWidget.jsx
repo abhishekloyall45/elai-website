@@ -29,7 +29,7 @@ export default function ChatWidget() {
   const inactivityTimer = useRef(null);
   const promptCount = useRef(0);
   const autoOpened = useRef(false);
-  const activityListener = useRef(null);
+  const openRef = useRef(false);
 
   const clearInactivityTimer = useCallback(() => {
     if (inactivityTimer.current) {
@@ -43,23 +43,22 @@ export default function ChatWidget() {
     if (busy) return;
     inactivityTimer.current = setTimeout(() => {
       // Auto-open the chat if it's closed and user has been inactive.
-      if (!open && !autoOpened.current) {
+      if (!openRef.current && !autoOpened.current) {
         autoOpened.current = true;
+        openRef.current = true;
         setOpen(true);
         setMessages((m) => [...m, { id: nextId++, from: 'bot', reply: AUTO_OPEN_PROMPT, suggestions: WELCOME.suggestions }]);
-        if (!open) setUnread((u) => u + 1);
         return;
       }
       // If open, send inactivity prompts.
-      if (open && promptCount.current < INACTIVITY_PROMPTS.length) {
+      if (openRef.current && promptCount.current < INACTIVITY_PROMPTS.length) {
         const prompt = INACTIVITY_PROMPTS[promptCount.current];
         promptCount.current += 1;
         setMessages((m) => [...m, { id: nextId++, from: 'bot', reply: prompt, suggestions: WELCOME.suggestions }]);
-        if (!open) setUnread((u) => u + 1);
       }
       scheduleInactivityPrompt();
     }, 10000);
-  }, [open, busy, clearInactivityTimer]);
+  }, [busy, clearInactivityTimer]);
 
   // Track user activity (mouse, keyboard, scroll, touch) to reset the timer.
   useEffect(() => {
@@ -69,7 +68,6 @@ export default function ChatWidget() {
     };
     const events = ['mousedown', 'mousemove', 'keydown', 'scroll', 'touchstart', 'click'];
     events.forEach((ev) => window.addEventListener(ev, handleActivity, { passive: true }));
-    activityListener.current = () => events.forEach((ev) => window.removeEventListener(ev, handleActivity));
     return () => {
       events.forEach((ev) => window.removeEventListener(ev, handleActivity));
       clearInactivityTimer();
@@ -77,15 +75,17 @@ export default function ChatWidget() {
   }, [clearInactivityTimer, scheduleInactivityPrompt]);
 
   useEffect(() => {
+    openRef.current = open;
+  }, [open]);
+
+  useEffect(() => {
     if (open && listRef.current) listRef.current.scrollTop = listRef.current.scrollHeight;
     if (open) {
       setUnread(0);
       if (!openedOnce.current) { openedOnce.current = true; inputRef.current?.focus(); }
       scheduleInactivityPrompt();
-    } else {
-      clearInactivityTimer();
     }
-  }, [open, messages, busy, scheduleInactivityPrompt, clearInactivityTimer]);
+  }, [open, messages, busy, scheduleInactivityPrompt]);
 
   async function send(text) {
     const msg = String(text || '').trim();
