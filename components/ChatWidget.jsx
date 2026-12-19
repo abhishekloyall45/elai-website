@@ -31,26 +31,35 @@ export default function ChatWidget() {
     const msg = String(text || '').trim();
     if (!msg || busy) return;
     setInput('');
+    // Snapshot prior turns for conversation memory (SOW 6.1).
+    const history = messages
+      .filter((m) => m.reply)
+      .slice(-8)
+      .map((m) => ({ role: m.from === 'user' ? 'user' : 'assistant', content: m.reply }));
     setMessages((m) => [...m, { id: nextId++, from: 'user', reply: msg }]);
     setBusy(true);
     try {
       const res = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: msg }),
+        body: JSON.stringify({ message: msg, history }),
       });
       const data = await res.json();
       const isFallback = data.fallback === true;
       const reply = data.ok
         ? data.reply
         : 'As per my knowledge this answer is not available but I can make you connect to our sales team.';
-      setMessages((m) => [...m, { id: nextId++, from: 'bot', reply, link: data.link, linkLabel: data.linkLabel, suggestions: data.suggestions, fallback: isFallback }]);
+      setMessages((m) => [...m, { id: nextId++, from: 'bot', reply, link: data.link, linkLabel: data.linkLabel, suggestions: data.suggestions, fallback: isFallback, source: data.source }]);
       if (!open) setUnread((u) => u + 1);
     } catch {
       setMessages((m) => [...m, { id: nextId++, from: 'bot', reply: 'Network error — please try again.' }]);
     } finally {
       setBusy(false);
     }
+  }
+
+  function markFeedback(id, value) {
+    setMessages((m) => m.map((msg) => (msg.id === id ? { ...msg, feedback: value } : msg)));
   }
 
   function onSubmit(e) {
@@ -61,7 +70,7 @@ export default function ChatWidget() {
   return (
     <div className={`chat-widget${open ? ' open' : ''}`}>
       {open && (
-        <div className="chat-panel" role="dialog" aria-label="ELAI chat assistant">
+        <div className="chat-panel" role="dialog" aria-label="ELAI AI assistant">
           <div className="chat-head">
             <span className="chat-head-title">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -78,6 +87,21 @@ export default function ChatWidget() {
                   {m.reply}
                   {m.link && m.linkLabel && (
                     <a href={m.link} className="chat-link">{m.linkLabel}</a>
+                  )}
+                  {m.from === 'bot' && m.id !== 0 && !m.fallback && (
+                    <span className="chat-feedback">
+                      {m.feedback ? (
+                        <span className="chat-feedback-done">
+                          {m.feedback === 'up' ? 'Thanks for the feedback ✓' : 'Noted — we\u2019ll review this answer.'}
+                        </span>
+                      ) : (
+                        <>
+                          <button className="chat-fb-btn" onClick={() => markFeedback(m.id, 'up')} aria-label="Helpful">👍</button>
+                          <button className="chat-fb-btn" onClick={() => markFeedback(m.id, 'down')} aria-label="Not helpful">👎</button>
+                          {m.source && <span className="chat-source">Source: {m.source}</span>}
+                        </>
+                      )}
+                    </span>
                   )}
                 </div>
               </div>
@@ -102,7 +126,7 @@ export default function ChatWidget() {
               ref={inputRef}
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Ask about ELAI…"
+              placeholder="Ask the AI assistant…"
               aria-label="Message"
               maxLength={500}
             />

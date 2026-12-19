@@ -24,6 +24,11 @@
 .chat-head-logo { height: 22px; width: auto; display: block; }
 .chat-ai-badge { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.12em; color: #04140b; background: var(--lime); border-radius: 999px; padding: 3px 8px; }
 .chat-msg.fallback .chat-bubble { border-color: rgba(255,200,87,0.45); background: rgba(255,200,87,0.07); }
+.chat-feedback { display: flex; align-items: center; gap: 6px; margin-top: 8px; }
+.chat-fb-btn { background: none; border: none; font-size: 0.85rem; opacity: 0.6; padding: 2px 4px; border-radius: 6px; transition: opacity .2s, background .2s; }
+.chat-fb-btn:hover { opacity: 1; background: rgba(255,255,255,0.08); }
+.chat-feedback-done { font-size: 0.78rem; color: var(--text-dim); }
+.chat-source { font-size: 0.72rem; color: var(--text-dim); margin-left: auto; }
 .chat-close { background: none; border: none; color: var(--text-dim); font-size: 1rem; padding: 6px 8px; border-radius: 8px; transition: color .2s, background .2s; }
 .chat-close:hover { color: var(--text); background: rgba(255,255,255,0.06); }
 
@@ -70,4 +75,10 @@
 @media (max-width: 560px) {
   .chat-widget { right: 14px; bottom: 14px; }
   .chat-panel { height: min(70svh, calc(100svh - 100px)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-panel { animation: none; }
+  .chat-bubble.typing span { animation: none; opacity: .6; }
+  .chat-toggle, .chat-send { transition: none; }
 }
