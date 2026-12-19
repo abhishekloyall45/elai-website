@@ -313,7 +313,8 @@ function FieldPattern({ crop, region }) {
       ))}
       <circle cx="290" cy="70" r="26" fill="none" stroke="rgba(184,243,107,0.5)" strokeWidth="1.5" strokeDasharray="4 5" />
       <circle cx="290" cy="70" r="4" fill="#b8f36b" />
-      <text x="24" y="272" fill="rgba(157,179,166,0.7)" fontSize="13" fontFamily="monospace" letterSpacing="2">
+      <rect x="0" y="250" width="400" height="50" fill="rgba(6,10,8,0.7)" />
+      <text x="24" y="280" fill="rgba(157,179,166,0.9)" fontSize="13" fontFamily="monospace" letterSpacing="2">
         {(crop || 'FIELD').toUpperCase()} · {(region || '').toUpperCase()}
       </text>
     </svg>
