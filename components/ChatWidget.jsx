@@ -57,7 +57,7 @@ export default function ChatWidget() {
         setMessages((m) => [...m, { id: nextId++, from: 'bot', reply: prompt, suggestions: WELCOME.suggestions }]);
       }
       scheduleInactivityPrompt();
-    }, 10000);
+    }, 20000);
   }, [busy, clearInactivityTimer]);
 
   // Track user activity (mouse, keyboard, scroll, touch) to reset the timer.
