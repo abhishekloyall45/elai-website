@@ -1,11 +1,17 @@
 'use client';
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 const WELCOME = {
   reply:
     'Hi! I\u2019m the ELAI AI assistant. How can I assist you today?',
   suggestions: ['What is ELAI?', 'How much does it cost?', 'Which crops do you cover?', 'How do I enrol my farm?'],
 };
+
+const INACTIVITY_PROMPTS = [
+  'Are you still there? I\u2019m happy to help with anything about ELAI.',
+  'Take your time — let me know if you have a question about crops, pricing or enrolment.',
+  'Still thinking? I can answer questions about ELAI\u2019s platform, coverage or how it works.',
+];
 
 let nextId = 1;
 
@@ -18,18 +24,45 @@ export default function ChatWidget() {
   const listRef = useRef(null);
   const inputRef = useRef(null);
   const openedOnce = useRef(false);
+  const inactivityTimer = useRef(null);
+  const promptCount = useRef(0);
+
+  const clearInactivityTimer = useCallback(() => {
+    if (inactivityTimer.current) {
+      clearTimeout(inactivityTimer.current);
+      inactivityTimer.current = null;
+    }
+  }, []);
+
+  const scheduleInactivityPrompt = useCallback(() => {
+    clearInactivityTimer();
+    if (!open || busy) return;
+    inactivityTimer.current = setTimeout(() => {
+      if (promptCount.current >= INACTIVITY_PROMPTS.length) return;
+      const prompt = INACTIVITY_PROMPTS[promptCount.current];
+      promptCount.current += 1;
+      setMessages((m) => [...m, { id: nextId++, from: 'bot', reply: prompt, suggestions: WELCOME.suggestions }]);
+      if (!open) setUnread((u) => u + 1);
+      scheduleInactivityPrompt();
+    }, 10000);
+  }, [open, busy, clearInactivityTimer]);
 
   useEffect(() => {
     if (open && listRef.current) listRef.current.scrollTop = listRef.current.scrollHeight;
     if (open) {
       setUnread(0);
       if (!openedOnce.current) { openedOnce.current = true; inputRef.current?.focus(); }
+      scheduleInactivityPrompt();
+    } else {
+      clearInactivityTimer();
     }
-  }, [open, messages, busy]);
+  }, [open, messages, busy, scheduleInactivityPrompt, clearInactivityTimer]);
 
   async function send(text) {
     const msg = String(text || '').trim();
     if (!msg || busy) return;
+    clearInactivityTimer();
+    promptCount.current = 0;
     setInput('');
     // Snapshot prior turns for conversation memory (SOW 6.1).
     const history = messages
@@ -59,6 +92,7 @@ export default function ChatWidget() {
       setMessages((m) => [...m, { id: nextId++, from: 'bot', reply: 'Network error — please try again.' }]);
     } finally {
       setBusy(false);
+      scheduleInactivityPrompt();
     }
   }
 
