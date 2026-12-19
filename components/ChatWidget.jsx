@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 
 const WELCOME = {
   reply:
-    'Hi! I\u2019m the ELAI AI assistant. Ask me anything — I answer from the ELAI website content, and if something isn\u2019t covered I can connect you to our sales team.',
+    'Hi! I\u2019m the ELAI AI assistant. How can I assist you today?',
   suggestions: ['What is ELAI?', 'How much does it cost?', 'Which crops do you cover?', 'How do I enrol my farm?'],
 };
 
