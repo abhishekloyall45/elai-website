@@ -49,7 +49,7 @@ export default function ChatWidget() {
       const reply = data.ok
         ? data.reply
         : 'As per my knowledge this answer is not available but I can make you connect to our sales team.';
-      setMessages((m) => [...m, { id: nextId++, from: 'bot', reply, link: data.link, linkLabel: data.linkLabel, suggestions: data.suggestions, fallback: isFallback, source: data.source }]);
+      setMessages((m) => [...m, { id: nextId++, from: 'bot', reply, link: data.link, linkLabel: data.linkLabel, suggestions: data.suggestions, fallback: isFallback, source: data.source, didYouMean: data.didYouMean }]);
       if (!open) setUnread((u) => u + 1);
     } catch {
       setMessages((m) => [...m, { id: nextId++, from: 'bot', reply: 'Network error — please try again.' }]);
@@ -114,6 +114,22 @@ export default function ChatWidget() {
               </div>
             )}
           </div>
+          {messages[messages.length - 1]?.didYouMean?.length > 0 && (
+            <div className="chat-didyoumean" role="status">
+              <span className="chat-dyd-label">Did you mean</span>
+              {messages[messages.length - 1].didYouMean.map((c) => (
+                <button
+                  key={`${c.from}-${c.to}`}
+                  className="chat-chip chat-chip-dyd"
+                  onClick={() => send(c.to)}
+                  disabled={busy}
+                  title={`You typed "${c.from}"`}
+                >
+                  {c.to}
+                </button>
+              ))}
+            </div>
+          )}
           {messages[messages.length - 1]?.suggestions && (
             <div className="chat-suggestions">
               {messages[messages.length - 1].suggestions.map((s) => (
