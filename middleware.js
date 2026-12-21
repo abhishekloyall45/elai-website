@@ -55,11 +55,20 @@ async function verifyJwt(token) {
 
 export async function middleware(request) {
   const { pathname } = request.nextUrl;
-  if (!pathname.startsWith('/admin')) return NextResponse.next();
-  if (pathname === '/admin/login') return NextResponse.next();
+  const requestHeaders = new Headers(request.headers);
+  requestHeaders.set('x-pathname', pathname);
+
+  if (!pathname.startsWith('/admin')) {
+    return NextResponse.next({ request: { headers: requestHeaders } });
+  }
+  if (pathname === '/admin/login') {
+    return NextResponse.next({ request: { headers: requestHeaders } });
+  }
 
   const token = request.cookies.get('elai_admin')?.value;
-  if (await verifyJwt(token)) return NextResponse.next();
+  if (await verifyJwt(token)) {
+    return NextResponse.next({ request: { headers: requestHeaders } });
+  }
 
   const url = request.nextUrl.clone();
   url.pathname = '/admin/login';

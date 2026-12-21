@@ -1,6 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import ChatWidget from '../../components/ChatWidget.jsx';
 
 const LINKS = [
   { href: '/admin', label: '📊 Dashboard' },
@@ -42,6 +43,7 @@ export default function AdminShell({ active, children }) {
         </nav>
       </aside>
       <main className="admin-main">{children}</main>
+      <ChatWidget mode="admin" />
     </div>
   );
 }

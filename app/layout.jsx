@@ -3,6 +3,7 @@ import './globals-extra.css';
 import './chat-widget.css';
 import { getSettings } from '../lib/db.mjs';
 import ChatWidget from '../components/ChatWidget.jsx';
+import { headers } from 'next/headers';
 
 export async function generateMetadata() {
   const s = getSettings();
@@ -29,7 +30,10 @@ export async function generateMetadata() {
 
 export const viewport = { width: 'device-width', initialScale: 1, themeColor: '#060a08' };
 
-export default function RootLayout({ children }) {
+export default async function RootLayout({ children }) {
+  const h = await headers();
+  const pathname = h.get('x-pathname') || h.get('next-url') || '';
+  const isAdmin = pathname.startsWith('/admin');
   return (
     <html lang="en">
       <head>
@@ -40,7 +44,7 @@ export default function RootLayout({ children }) {
           rel="stylesheet"
         />
       </head>
-      <body>{children}<ChatWidget /></body>
+      <body>{children}{!isAdmin && <ChatWidget />}</body>
     </html>
   );
 }

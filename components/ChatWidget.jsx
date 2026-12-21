@@ -15,9 +15,35 @@ const INACTIVITY_PROMPTS = [
 
 const AUTO_OPEN_PROMPT = 'Hi! I noticed you\u2019ve been quiet. I\u2019m the ELAI AI assistant — how can I help you today?';
 
+const ADMIN_WELCOME = {
+  reply:
+    'Hi! I\u2019m the ELAI Admin Assistant. Ask me about the admin panel — for example \u201cHow do I add a case study?\u201d or \u201cHow many leads do I have?\u201d',
+  suggestions: ['How many leads do I have?', 'What does Case studies do?', 'How do I add a news post?'],
+};
+
+const ADMIN_INACTIVITY_PROMPTS = [
+  'Still there? Ask me about any admin section — Dashboard, Case studies, FAQs, Leads…',
+  'Need a hand? Try \u201cHow many leads do I have?\u201d or \u201cWhat does Site settings do?\u201d',
+  'I can explain any admin panel section, or report live content counts.',
+];
+
 let nextId = 1;
 
-export default function ChatWidget() {
+export default function ChatWidget({ mode = 'public' }) {
+  const isAdmin = mode === 'admin';
+  const WELCOME = isAdmin ? ADMIN_WELCOME : {
+    reply: 'Hi! I\u2019m the ELAI AI assistant. How can I assist you today?',
+    suggestions: ['What is ELAI?', 'How much does it cost?', 'Which crops do you cover?', 'How do I enrol my farm?'],
+  };
+  const INACTIVITY_PROMPTS = isAdmin ? ADMIN_INACTIVITY_PROMPTS : [
+    'Are you still there? I\u2019m happy to help with anything about ELAI.',
+    'Take your time — let me know if you have a question about crops, pricing or enrolment.',
+    'Still thinking? I can answer questions about ELAI\u2019s platform, coverage or how it works.',
+  ];
+  const AUTO_OPEN = isAdmin
+    ? 'Hi! I noticed you\u2019ve been quiet. I\u2019m the ELAI Admin Assistant — how can I help with the admin panel?'
+    : AUTO_OPEN_PROMPT;
+  const endpoint = isAdmin ? '/api/admin-chat' : '/api/chat';
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState([{ id: 0, from: 'bot', ...WELCOME }]);
   const [input, setInput] = useState('');
@@ -47,7 +73,7 @@ export default function ChatWidget() {
         autoOpened.current = true;
         openRef.current = true;
         setOpen(true);
-        setMessages((m) => [...m, { id: nextId++, from: 'bot', reply: AUTO_OPEN_PROMPT, suggestions: WELCOME.suggestions }]);
+        setMessages((m) => [...m, { id: nextId++, from: 'bot', reply: AUTO_OPEN, suggestions: WELCOME.suggestions }]);
         return;
       }
       // If open, send inactivity prompts.
@@ -101,7 +127,7 @@ export default function ChatWidget() {
     setMessages((m) => [...m, { id: nextId++, from: 'user', reply: msg }]);
     setBusy(true);
     try {
-      const res = await fetch('/api/chat', {
+      const res = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ message: msg, history }),
@@ -110,7 +136,9 @@ export default function ChatWidget() {
       const isFallback = data.fallback === true;
       const reply = data.ok
         ? data.reply
-        : 'I don\u2019t have confirmed information on that. Our sales team can help. Please fill in the Contact form on the ELAI website, or write to info@elai.app.';
+        : isAdmin
+          ? 'I could not process that — please try again.'
+          : 'I don\u2019t have confirmed information on that. Our sales team can help. Please fill in the Contact form on the ELAI website, or write to info@elai.app.';
       // When the spelling was ambiguous, hold the answer back: show the
       // "Did you mean" chips first and reveal the reply only after the
       // user confirms (confirmDyd) or dismisses them.
@@ -148,12 +176,12 @@ export default function ChatWidget() {
   return (
     <div className={`chat-widget${open ? ' open' : ''}`}>
       {open && (
-        <div className="chat-panel" role="dialog" aria-label="ELAI AI assistant">
+        <div className="chat-panel" role="dialog" aria-label={isAdmin ? 'ELAI Admin Assistant' : 'ELAI AI assistant'}>
           <div className="chat-head">
             <span className="chat-head-title">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/brand/elai-logo.png" alt="" className="chat-head-logo" />
-              ELAI AI Assistant
+              {isAdmin ? 'ELAI Admin Assistant' : 'ELAI AI Assistant'}
               <span className="chat-ai-badge">AI</span>
             </span>
             <button className="chat-close" onClick={() => setOpen(false)} aria-label="Close chat">✕</button>
