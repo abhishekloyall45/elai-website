@@ -1,6 +1,6 @@
 import AdminShell from './admin-shell.jsx';
 import {
-  getSettings, listStats, listCaseStudies, listCapabilities, listPosts, listLeads,
+  getSettings, listStats, listCaseStudies, listCapabilities, listPosts, listLeads, listCustomers,
 } from '../../lib/db.mjs';
 
 export const metadata = { title: 'Admin Dashboard — ELAI', robots: { index: false } };
@@ -13,6 +13,7 @@ export default async function AdminIndex() {
   const caps = listCapabilities(false);
   const posts = listPosts(false);
   const leads = listLeads();
+  const customers = listCustomers();
 
   return (
     <AdminShell active="dashboard">
@@ -28,6 +29,7 @@ export default async function AdminIndex() {
             <tr><td><a href="/admin/capabilities" style={{ color: 'var(--green)' }}>AI capabilities</a></td><td>{caps.length} entries ({caps.filter(s => s.published).length} published)</td></tr>
             <tr><td><a href="/admin/posts" style={{ color: 'var(--green)' }}>News posts</a></td><td>{posts.length} entries ({posts.filter(s => s.published).length} published)</td></tr>
             <tr><td><a href="/admin/leads" style={{ color: 'var(--green)' }}>Lead enquiries</a></td><td>{leads.length} received</td></tr>
+            <tr><td><a href="/admin/users" style={{ color: 'var(--green)' }}>Registered users</a></td><td>{customers.length} accounts</td></tr>
             <tr><td><a href="/admin/settings" style={{ color: 'var(--green)' }}>Site settings &amp; SEO</a></td><td>{Object.keys(settings).length} settings</td></tr>
           </tbody>
         </table>

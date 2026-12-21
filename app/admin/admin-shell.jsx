@@ -13,6 +13,7 @@ const LINKS = [
   { href: '/admin/pages', label: '📄 CMS pages' },
   { href: '/admin/faqs', label: '❓ FAQs' },
   { href: '/admin/leads', label: '✉️ Leads' },
+  { href: '/admin/users', label: '👥 Manage Users' },
 ];
 
 export default function AdminShell({ active, children }) {
