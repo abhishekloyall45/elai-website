@@ -225,6 +225,15 @@ img { max-width: 100%; display: block; }
 .form-msg.ok { background: rgba(61,220,132,0.12); color: var(--green); border: 1px solid rgba(61,220,132,0.35); }
 .form-msg.err { background: rgba(255,107,107,0.1); color: var(--danger); border: 1px solid rgba(255,107,107,0.35); }
 
+/* ---------- Customer account ---------- */
+.account-card { width: min(440px, 100%); }
+.account-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: var(--bg-2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 5px; margin-bottom: 22px; }
+.account-tab { padding: 10px 14px; border: 0; border-radius: 8px; background: transparent; color: var(--text-dim); font-family: inherit; font-size: 0.95rem; font-weight: 600; cursor: pointer; transition: background .2s, color .2s; }
+.account-tab.active { background: rgba(61,220,132,0.14); color: var(--green); }
+.account-switch { text-align: center; font-size: 0.9rem; color: var(--text-faint); margin: 4px 0 0; }
+.link-btn { background: none; border: 0; padding: 0; color: var(--green); font-family: inherit; font-size: inherit; font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.link-btn:hover { color: var(--green-2, var(--green)); }
+
 /* ---------- Footer ---------- */
 .footer { border-top: 1px solid var(--border); background: var(--bg-2); padding: 64px 0 32px; }
 .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; }
