@@ -110,7 +110,7 @@ export default function ChatWidget() {
       const isFallback = data.fallback === true;
       const reply = data.ok
         ? data.reply
-        : 'As per my knowledge this answer is not available but I can make you connect to our sales team.';
+        : 'I don\u2019t have confirmed information on that. Our sales team can help. Please fill in the Contact form on the ELAI website, or write to info@elai.app.';
       // When the spelling was ambiguous, hold the answer back: show the
       // "Did you mean" chips first and reveal the reply only after the
       // user confirms (confirmDyd) or dismisses them.
