@@ -5,7 +5,7 @@ node_modules/
 .next/
 out/
 
-# database (contains seeded data + admin credentials; recreate with `node scripts/seed.mjs`)
+# database (local libSQL/SQLite file + seeded data; recreate with `node scripts/seed.mjs`)
 data/
 
 # misc

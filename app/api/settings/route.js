@@ -17,7 +17,7 @@ export async function POST(req) {
   let count = 0;
   for (const [key, value] of Object.entries(values)) {
     if (ALLOWED_KEYS.has(key)) {
-      setSetting(key, String(value).slice(0, 4000));
+      await setSetting(key, String(value).slice(0, 4000));
       count++;
     }
   }

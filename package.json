@@ -9,8 +9,8 @@
     "seed": "node scripts/seed.mjs"
   },
   "dependencies": {
+    "@libsql/client": "^0.18.0",
     "bcryptjs": "^3.0.3",
-    "better-sqlite3": "^13.2.0",
     "cookie": "^2.0.2",
     "jsonwebtoken": "^9.0.3",
     "next": "^15.5.31",
@@ -19,7 +19,6 @@
     "three": "^0.170.0"
   },
   "devDependencies": {
-    "@types/better-sqlite3": "^7.6.13",
     "@types/node": "^24.0.0",
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",

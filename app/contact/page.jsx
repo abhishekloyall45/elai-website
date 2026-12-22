@@ -11,8 +11,8 @@ export const metadata = {
   alternates: { canonical: '/contact' },
 };
 
-export default function ContactPage() {
-  const settings = getSettings();
+export default async function ContactPage() {
+  const settings = await getSettings();
 
   return (
     <PageChrome

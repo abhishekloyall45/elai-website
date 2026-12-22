@@ -9,7 +9,7 @@ const RESERVED = new Set(['admin', 'api', 'news', 'app', 'contact', 'privacy', '
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const page = getPageBySlug(slug);
+  const page = await getPageBySlug(slug);
   if (!page) return { title: 'Not found — ELAI' };
   return {
     title: page.seo_title || `${page.title} — ELAI`,
@@ -18,8 +18,9 @@ export async function generateMetadata({ params }) {
   };
 }
 
-export function generateStaticParams() {
-  return listPages(true)
+export async function generateStaticParams() {
+  const pages = await listPages(true);
+  return pages
     .filter((p) => !RESERVED.has(p.slug))
     .map((p) => ({ slug: p.slug }));
 }
@@ -31,9 +32,9 @@ function bodyToBlocks(body) {
 export default async function CmsPage({ params }) {
   const { slug } = await params;
   if (RESERVED.has(slug)) notFound();
-  const page = getPageBySlug(slug);
+  const page = await getPageBySlug(slug);
   if (!page) notFound();
-  const settings = getSettings();
+  const settings = await getSettings();
 
   return (
     <PageChrome

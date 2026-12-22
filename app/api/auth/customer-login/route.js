@@ -10,7 +10,7 @@ export async function POST(req) {
     if (!email || !password) {
       return Response.json({ ok: false, error: 'Email and password are required.' }, { status: 400 });
     }
-    const customer = verifyCustomer(email, password);
+    const customer = await verifyCustomer(email, password);
     if (!customer) {
       return Response.json({ ok: false, error: 'Invalid email or password.' }, { status: 401 });
     }

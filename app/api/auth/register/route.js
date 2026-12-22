@@ -18,14 +18,14 @@ export async function POST(req) {
     if (password.length < 8) {
       return Response.json({ ok: false, error: 'Password must be at least 8 characters.' }, { status: 400 });
     }
-    if (findCustomerByEmail(email)) {
+    if (await findCustomerByEmail(email)) {
       return Response.json({ ok: false, error: 'An account with this email already exists. Try logging in.' }, { status: 409 });
     }
     if (!isWritable()) {
       return Response.json({ ok: false, error: 'Account registration is not available on this read-only deployment.' }, { status: 503 });
     }
 
-    const id = createCustomer({ email, name, password });
+    const id = await createCustomer({ email, name, password });
     const token = signCustomerToken({ sub: id, email, name });
     const store = await cookies();
     store.set(CUSTOMER_COOKIE, token, customerCookieOptions());

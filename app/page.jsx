@@ -31,7 +31,7 @@ function jsonLd(data) {
 
 export default async function Home() {
   const { settings, stats, cases, caps, posts } = await getSiteData();
-  const faqs = listFaqs(true);
+  const faqs = await listFaqs(true);
 
   const navLinks = PUBLIC_LINKS;
 

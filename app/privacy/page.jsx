@@ -9,8 +9,8 @@ export const metadata = {
   alternates: { canonical: '/privacy' },
 };
 
-export default function PrivacyPage() {
-  const settings = getSettings();
+export default async function PrivacyPage() {
+  const settings = await getSettings();
   return (
     <PageChrome settings={settings} eyebrow="Legal" title="Privacy Policy" lead="How ELAI collects, uses and protects your data.">
       <section className="section">

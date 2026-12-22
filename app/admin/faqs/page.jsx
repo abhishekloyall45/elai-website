@@ -5,8 +5,8 @@ import FaqsManager from './faqs-manager.jsx';
 export const metadata = { title: 'FAQs — ELAI Admin', robots: { index: false } };
 export const dynamic = 'force-dynamic';
 
-export default function FaqsAdminPage() {
-  const rows = listFaqs(false);
+export default async function FaqsAdminPage() {
+  const rows = await listFaqs(false);
   return (
     <AdminShell active="/admin/faqs">
       <h1>FAQs</h1>

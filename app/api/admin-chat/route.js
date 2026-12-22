@@ -8,7 +8,7 @@ export async function POST(req) {
   try {
     const body = await req.json().catch(() => ({}));
     const message = String(body.message || '').trim().slice(0, 500);
-    const reply = adminChatReply(message);
+    const reply = await adminChatReply(message);
     return Response.json({ ok: true, ...reply });
   } catch {
     return Response.json({ ok: false, error: 'Bad request' }, { status: 400 });

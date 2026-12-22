@@ -5,7 +5,7 @@ export async function DELETE(req) {
   const { id } = await req.json().catch(() => ({}));
   if (!id) return Response.json({ ok: false, error: 'id required' }, { status: 400 });
   try {
-    if (isWritable()) deleteLead(id);
+    if (isWritable()) await deleteLead(id);
   } catch {
     return readOnlyResponse();
   }

@@ -7,13 +7,13 @@ export const metadata = { title: 'Admin Dashboard — ELAI', robots: { index: fa
 export const dynamic = 'force-dynamic';
 
 export default async function AdminIndex() {
-  const settings = getSettings();
-  const stats = listStats(false);
-  const cases = listCaseStudies(false);
-  const caps = listCapabilities(false);
-  const posts = listPosts(false);
-  const leads = listLeads();
-  const customers = listCustomers();
+  const settings = await getSettings();
+  const stats = await listStats(false);
+  const cases = await listCaseStudies(false);
+  const caps = await listCapabilities(false);
+  const posts = await listPosts(false);
+  const leads = await listLeads();
+  const customers = await listCustomers();
 
   return (
     <AdminShell active="dashboard">

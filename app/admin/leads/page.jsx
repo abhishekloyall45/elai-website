@@ -5,8 +5,8 @@ import LeadsTable from './leads-table.jsx';
 export const metadata = { title: 'Leads — ELAI Admin', robots: { index: false } };
 export const dynamic = 'force-dynamic';
 
-export default function LeadsPage() {
-  const rows = listLeads();
+export default async function LeadsPage() {
+  const rows = await listLeads();
   return (
     <AdminShell active="/admin/leads">
       <h1>Lead enquiries</h1>

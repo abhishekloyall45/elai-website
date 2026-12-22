@@ -39,8 +39,8 @@ const GROUPS = [
   },
 ];
 
-export default function SettingsPage() {
-  const settings = getSettings();
+export default async function SettingsPage() {
+  const settings = await getSettings();
   return (
     <AdminShell active="/admin/settings">
       <h1>Site settings &amp; SEO</h1>

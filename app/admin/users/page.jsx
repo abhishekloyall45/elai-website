@@ -5,8 +5,8 @@ import UsersTable from './users-table.jsx';
 export const metadata = { title: 'Manage Users — ELAI Admin', robots: { index: false } };
 export const dynamic = 'force-dynamic';
 
-export default function UsersAdminPage() {
-  const rows = listCustomers();
+export default async function UsersAdminPage() {
+  const rows = await listCustomers();
   return (
     <AdminShell active="/admin/users">
       <h1>Manage Users</h1>

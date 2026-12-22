@@ -9,8 +9,8 @@ export const metadata = {
   alternates: { canonical: '/terms' },
 };
 
-export default function TermsPage() {
-  const settings = getSettings();
+export default async function TermsPage() {
+  const settings = await getSettings();
   return (
     <PageChrome settings={settings} eyebrow="Legal" title="Terms of Use" lead="The terms under which the ELAI platform is provided.">
       <section className="section">

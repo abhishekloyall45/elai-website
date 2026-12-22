@@ -5,8 +5,8 @@ import StatsManager from './stats-manager.jsx';
 export const metadata = { title: 'Impact Stats — ELAI Admin', robots: { index: false } };
 export const dynamic = 'force-dynamic';
 
-export default function StatsPage() {
-  const rows = listStats(false);
+export default async function StatsPage() {
+  const rows = await listStats(false);
   return (
     <AdminShell active="/admin/stats">
       <h1>Impact stats</h1>

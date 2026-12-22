@@ -11,7 +11,7 @@ export async function GET() {
   if (!(await isAuthed())) {
     return Response.json({ ok: false, error: 'Unauthorized' }, { status: 401 });
   }
-  return Response.json({ ok: true, rows: listCustomers() });
+  return Response.json({ ok: true, rows: await listCustomers() });
 }
 
 export async function DELETE(req) {
@@ -21,7 +21,7 @@ export async function DELETE(req) {
   const { id } = await req.json().catch(() => ({}));
   if (!id) return Response.json({ ok: false, error: 'id required' }, { status: 400 });
   try {
-    if (isWritable()) deleteCustomer(id);
+    if (isWritable()) await deleteCustomer(id);
   } catch {
     return readOnlyResponse();
   }
@@ -45,12 +45,12 @@ export async function POST(req) {
     if (password.length < 8) {
       return Response.json({ ok: false, error: 'Password must be at least 8 characters.' }, { status: 400 });
     }
-    if (findCustomerByEmail(email)) {
+    if (await findCustomerByEmail(email)) {
       return Response.json({ ok: false, error: 'An account with this email already exists.' }, { status: 409 });
     }
     try {
       if (!isWritable()) return readOnlyResponse();
-      const id = createCustomer({ email, name, password });
+      const id = await createCustomer({ email, name, password });
       return Response.json({ ok: true, id });
     } catch {
       return readOnlyResponse();
@@ -64,7 +64,7 @@ export async function POST(req) {
   }
   try {
     if (!isWritable()) return readOnlyResponse();
-    const ok = resetCustomerPassword(id, String(password));
+    const ok = await resetCustomerPassword(id, String(password));
     if (!ok) return Response.json({ ok: false, error: 'User not found' }, { status: 404 });
   } catch {
     return readOnlyResponse();
@@ -80,8 +80,8 @@ export async function PUT(req) {
   if (!id) return Response.json({ ok: false, error: 'id required' }, { status: 400 });
   try {
     if (!isWritable()) return readOnlyResponse();
-    if (name !== undefined) updateCustomerName(id, String(name).slice(0, 200));
-    if (active !== undefined) setCustomerActive(id, !!active);
+    if (name !== undefined) await updateCustomerName(id, String(name).slice(0, 200));
+    if (active !== undefined) await setCustomerActive(id, !!active);
   } catch {
     return readOnlyResponse();
   }

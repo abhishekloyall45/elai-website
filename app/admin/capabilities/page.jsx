@@ -5,8 +5,8 @@ import CapabilitiesManager from './capabilities-manager.jsx';
 export const metadata = { title: 'AI Capabilities — ELAI Admin', robots: { index: false } };
 export const dynamic = 'force-dynamic';
 
-export default function CapabilitiesPage() {
-  const rows = listCapabilities(false);
+export default async function CapabilitiesPage() {
+  const rows = await listCapabilities(false);
   return (
     <AdminShell active="/admin/capabilities">
       <h1>AI capabilities</h1>

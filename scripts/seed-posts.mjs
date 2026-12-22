@@ -7,7 +7,7 @@ const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 process.chdir(root);
 const db = await import('../lib/db.mjs');
 
-const existing = new Set(db.listPosts(false).map((p) => p.slug));
+const existing = new Set((await db.listPosts(false)).map((p) => p.slug));
 
 const posts = [
   {
@@ -38,6 +38,7 @@ const posts = [
 
 let added = 0;
 for (const p of posts) {
-  if (!existing.has(p.slug)) { db.upsertPost(p); added++; }
+  if (!existing.has(p.slug)) { await db.upsertPost(p); added++; }
 }
-console.log(`Posts: ${db.countTable('posts')} total, ${added} added.`);
+console.log(`Posts: ${await db.countTable('posts')} total, ${added} added.`);
+await db.closePool();

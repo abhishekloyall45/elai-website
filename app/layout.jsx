@@ -6,7 +6,7 @@ import ChatWidget from '../components/ChatWidget.jsx';
 import { headers } from 'next/headers';
 
 export async function generateMetadata() {
-  const s = getSettings();
+  const s = await getSettings();
   const title = s.seo_title || 'ELAI — End-to-End Satellite Crop Intelligence Platform';
   const description = s.seo_description || "ELAI is the world's only end-to-end crop intelligence platform.";
   const keywords = s.seo_keywords || 'crop intelligence, satellite farming, NDVI, yield prediction, precision agriculture';

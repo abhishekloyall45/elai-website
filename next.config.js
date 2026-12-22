@@ -1,7 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  serverExternalPackages: ['better-sqlite3', 'bcryptjs', 'jsonwebtoken'],
+  serverExternalPackages: ['@libsql/client', 'bcryptjs', 'jsonwebtoken'],
 };
 
 module.exports = nextConfig;

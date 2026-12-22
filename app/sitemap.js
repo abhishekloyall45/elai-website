@@ -2,7 +2,7 @@ import { listPosts, listPages } from '../lib/db.mjs';
 
 const RESERVED = new Set(['admin', 'api', 'news', 'app', 'contact', 'privacy', 'terms', 'ai-platform', 'enterprise']);
 
-export default function sitemap() {
+export default async function sitemap() {
   const base = process.env.NEXT_PUBLIC_SITE_URL || 'https://elai.app';
   const now = new Date();
 
@@ -22,7 +22,7 @@ export default function sitemap() {
     priority: r.priority,
   }));
 
-  const posts = listPosts(true).map((p) => {
+  const posts = (await listPosts(true)).map((p) => {
     const d = new Date(p.published_at);
     return {
       url: `${base}/news/${p.slug}`,
@@ -32,7 +32,7 @@ export default function sitemap() {
     };
   });
 
-  const pages = listPages(true)
+  const pages = (await listPages(true))
     .filter((p) => !RESERVED.has(p.slug))
     .map((p) => ({
       url: `${base}/${p.slug}`,

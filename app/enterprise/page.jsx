@@ -44,8 +44,8 @@ const PLANS = [
   },
 ];
 
-export default function EnterprisePage() {
-  const settings = getSettings();
+export default async function EnterprisePage() {
+  const settings = await getSettings();
 
   return (
     <PageChrome

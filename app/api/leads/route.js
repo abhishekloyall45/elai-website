@@ -10,7 +10,7 @@ export async function POST(req) {
       return Response.json({ ok: false, error: 'Invalid name or email' }, { status: 400 });
     }
     if (isWritable()) {
-      createLead({
+      await createLead({
         name,
         email,
         org: String(body.org || '').trim().slice(0, 200),

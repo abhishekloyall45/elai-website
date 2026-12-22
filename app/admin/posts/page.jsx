@@ -5,8 +5,8 @@ import PostsManager from './posts-manager.jsx';
 export const metadata = { title: 'News Posts — ELAI Admin', robots: { index: false } };
 export const dynamic = 'force-dynamic';
 
-export default function PostsPage() {
-  const rows = listPosts(false);
+export default async function PostsPage() {
+  const rows = await listPosts(false);
   return (
     <AdminShell active="/admin/posts">
       <h1>News posts</h1>

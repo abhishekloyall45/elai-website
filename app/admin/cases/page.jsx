@@ -5,8 +5,8 @@ import CasesManager from './cases-manager.jsx';
 export const metadata = { title: 'Case Studies — ELAI Admin', robots: { index: false } };
 export const dynamic = 'force-dynamic';
 
-export default function CasesPage() {
-  const rows = listCaseStudies(false);
+export default async function CasesPage() {
+  const rows = await listCaseStudies(false);
   return (
     <AdminShell active="/admin/cases">
       <h1>Case studies</h1>

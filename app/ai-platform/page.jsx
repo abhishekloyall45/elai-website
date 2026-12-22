@@ -18,10 +18,10 @@ const PIPELINE = [
   ['Learn', 'Every acted-on alert feeds back into the model. The brain gets sharper every season.'],
 ];
 
-export default function AiPlatformPage() {
-  const settings = getSettings();
-  const caps = listCapabilities(true);
-  const faqs = listFaqs(true);
+export default async function AiPlatformPage() {
+  const settings = await getSettings();
+  const caps = await listCapabilities(true);
+  const faqs = await listFaqs(true);
 
   const svcJsonLd = {
     '@context': 'https://schema.org',

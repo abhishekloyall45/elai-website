@@ -6,13 +6,13 @@ export async function POST(req) {
   if (!row || !row.title) {
     return Response.json({ ok: false, error: 'Title required' }, { status: 400 });
   }
-  try { upsertCaseStudy({ ...row, published: row.published ? 1 : 0 }); } catch { return readOnlyResponse(); }
+  try { await upsertCaseStudy({ ...row, published: row.published ? 1 : 0 }); } catch { return readOnlyResponse(); }
   return Response.json({ ok: true });
 }
 
 export async function DELETE(req) {
   const { id } = await req.json().catch(() => ({}));
   if (!id) return Response.json({ ok: false, error: 'id required' }, { status: 400 });
-  try { deleteCaseStudy(id); } catch { return readOnlyResponse(); }
+  try { await deleteCaseStudy(id); } catch { return readOnlyResponse(); }
   return Response.json({ ok: true });
 }

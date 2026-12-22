@@ -5,8 +5,8 @@ import PagesManager from './pages-manager.jsx';
 export const metadata = { title: 'Pages — ELAI Admin', robots: { index: false } };
 export const dynamic = 'force-dynamic';
 
-export default function PagesAdminPage() {
-  const rows = listPages(false);
+export default async function PagesAdminPage() {
+  const rows = await listPages(false);
   return (
     <AdminShell active="/admin/pages">
       <h1>CMS pages</h1>

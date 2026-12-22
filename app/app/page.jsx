@@ -29,8 +29,8 @@ const FEATURES = [
   ['🌍', 'Multi-crop', 'Proven on potato, white onion, rice and maize — with groundnut and wheat programmes live now.'],
 ];
 
-export default function AppPage() {
-  const settings = getSettings();
+export default async function AppPage() {
+  const settings = await getSettings();
 
   const appJsonLd = {
     '@context': 'https://schema.org',

@@ -7,7 +7,7 @@ export async function POST(req) {
   if (!username || !password) {
     return Response.json({ ok: false, error: 'Username and password required' }, { status: 400 });
   }
-  if (!verifyAdmin(String(username), String(password))) {
+  if (!(await verifyAdmin(String(username), String(password)))) {
     return Response.json({ ok: false, error: 'Invalid credentials' }, { status: 401 });
   }
   const token = signToken({ sub: String(username), role: 'admin' });

@@ -12,7 +12,7 @@ export const metadata = {
 };
 
 export default async function AccountPage() {
-  const settings = getSettings();
+  const settings = await getSettings();
   const session = await getCustomerSession();
 
   return (

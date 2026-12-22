@@ -6,10 +6,11 @@ process.chdir(root);
 const db = await import('../lib/db.mjs');
 const { stats } = await import('../lib/seed-data.mjs');
 const wanted = new Map(stats.map(([value, label]) => [label, value]));
-for (const row of db.listStats(false)) {
+for (const row of await db.listStats(false)) {
   if (wanted.has(row.label) && row.value !== wanted.get(row.label)) {
-    db.upsertStat({ ...row, value: wanted.get(row.label) });
+    await db.upsertStat({ ...row, value: wanted.get(row.label) });
     console.log(`updated "${row.label}": "${row.value}" -> "${wanted.get(row.label)}"`);
   }
 }
 console.log('done');
+await db.closePool();

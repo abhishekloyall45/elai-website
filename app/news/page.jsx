@@ -11,9 +11,9 @@ export const metadata = {
   alternates: { canonical: '/news' },
 };
 
-export default function NewsIndexPage() {
-  const settings = getSettings();
-  const posts = listPosts(true);
+export default async function NewsIndexPage() {
+  const settings = await getSettings();
+  const posts = await listPosts(true);
 
   const itemListJsonLd = {
     '@context': 'https://schema.org',

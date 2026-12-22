@@ -8,7 +8,7 @@ export const revalidate = 60;
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const post = getPostBySlug(slug);
+  const post = await getPostBySlug(slug);
   if (!post) return { title: 'Post not found — ELAI' };
   return {
     title: `${post.title} — ELAI News`,
@@ -18,8 +18,9 @@ export async function generateMetadata({ params }) {
   };
 }
 
-export function generateStaticParams() {
-  return listPosts(true).map((p) => ({ slug: p.slug }));
+export async function generateStaticParams() {
+  const posts = await listPosts(true);
+  return posts.map((p) => ({ slug: p.slug }));
 }
 
 function bodyToParagraphs(body) {
@@ -28,10 +29,10 @@ function bodyToParagraphs(body) {
 
 export default async function NewsArticlePage({ params }) {
   const { slug } = await params;
-  const post = getPostBySlug(slug);
+  const post = await getPostBySlug(slug);
   if (!post) notFound();
-  const settings = getSettings();
-  const others = listPosts(true).filter((p) => p.id !== post.id).slice(0, 3);
+  const settings = await getSettings();
+  const others = (await listPosts(true)).filter((p) => p.id !== post.id).slice(0, 3);
 
   const articleJsonLd = {
     '@context': 'https://schema.org',
