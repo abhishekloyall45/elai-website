@@ -17,14 +17,14 @@ const AUTO_OPEN_PROMPT = 'Hi! I noticed you\u2019ve been quiet. I\u2019m the ELA
 
 const ADMIN_WELCOME = {
   reply:
-    'Hi! I\u2019m the ELAI Admin Assistant. Ask me about the admin panel — for example \u201cHow do I add a case study?\u201d or \u201cHow many leads do I have?\u201d',
-  suggestions: ['How many leads do I have?', 'What does Case studies do?', 'How do I add a news post?'],
+    'Hi! I\u2019m the ELAI Admin Assistant. Ask me anything specific about the admin panel — for example \u201cHow many case studies are published?\u201d, \u201cShow me recent leads\u201d or \u201cDoes user john@example.com exist?\u201d',
+  suggestions: ['How many case studies are there?', 'Show me recent leads', 'Show me recent users'],
 };
 
 const ADMIN_INACTIVITY_PROMPTS = [
-  'Still there? Ask me about any admin section — Dashboard, Case studies, FAQs, Leads…',
-  'Need a hand? Try \u201cHow many leads do I have?\u201d or \u201cWhat does Site settings do?\u201d',
-  'I can explain any admin panel section, or report live content counts.',
+  'Still there? Try a specific question — \u201cHow many FAQs are there?\u201d, \u201cShow me recent leads\u201d…',
+  'Need a hand? Try \u201cWhat does Manage Users do?\u201d or \u201cHow many registered users are there?\u201d',
+  'I answer specific admin questions: counts, recent items, user lookups and section help.',
 ];
 
 let nextId = 1;
