@@ -8,7 +8,7 @@ export default function AccountPanel({ initialSession }) {
   const router = useRouter();
   const [session, setSession] = useState(initialSession);
   const [tab, setTab] = useState('login'); // 'login' | 'register' | 'reset'
-  const [form, setForm] = useState({ email: '', password: '', name: '' });
+  const [form, setForm] = useState({ email: '', password: '', name: '', consent: false });
   const [reset, setReset] = useState({ stage: 'request', code: '', newPassword: '', confirm: '' });
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
@@ -30,6 +30,10 @@ export default function AccountPanel({ initialSession }) {
       setError('Password must be at least 8 characters.');
       return;
     }
+    if (tab === 'register' && !form.consent) {
+      setError('Please accept the privacy policy to create an account.');
+      return;
+    }
     setBusy(true);
     try {
       const endpoint = tab === 'register' ? '/api/auth/register' : '/api/auth/customer-login';
@@ -44,7 +48,7 @@ export default function AccountPanel({ initialSession }) {
       const data = await res.json();
       if (data.ok) {
         setSession(data.customer);
-        setForm({ email: '', password: '', name: '' });
+        setForm({ email: '', password: '', name: '', consent: false });
         router.refresh();
       } else {
         setError(data.error || 'Something went wrong. Please try again.');
@@ -63,7 +67,7 @@ export default function AccountPanel({ initialSession }) {
       // ignore — clear local state regardless
     }
     setSession(null);
-    setForm({ email: '', password: '', name: '' });
+    setForm({ email: '', password: '', name: '', consent: false });
     setError('');
     router.refresh();
   }
@@ -122,7 +126,7 @@ export default function AccountPanel({ initialSession }) {
       if (data.ok) {
         setTab('login');
         setReset({ stage: 'request', code: '', newPassword: '', confirm: '' });
-        setForm({ email: '', password: '', name: '' });
+        setForm({ email: '', password: '', name: '', consent: false });
         setError('');
         alert('Password updated. You can now log in with your new password.');
       } else {
@@ -271,6 +275,21 @@ export default function AccountPanel({ initialSession }) {
           autoComplete={tab === 'register' ? 'new-password' : 'current-password'}
           required
         />
+        {tab === 'register' && (
+          <label style={{ display: 'flex', alignItems: 'flex-start', gap: 10, cursor: 'pointer', fontSize: '0.88rem', color: 'var(--text-dim)' }}>
+            <input
+              id="acct-consent"
+              type="checkbox"
+              checked={form.consent}
+              onChange={(e) => set('consent', e.target.checked)}
+              style={{ marginTop: 3 }}
+            />
+            <span>
+              I agree to the <a href="/privacy" style={{ color: 'var(--green)' }}>privacy policy</a> and consent to
+              ELAI processing my farm data to provide monitoring services.
+            </span>
+          </label>
+        )}
         {error && <div className="form-msg err" role="alert">{error}</div>}
         <button className="btn btn-primary" type="submit" disabled={busy}>
           {busy ? 'Please wait…' : tab === 'register' ? 'Create account' : 'Log in'}

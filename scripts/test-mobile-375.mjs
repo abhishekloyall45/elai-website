@@ -23,12 +23,15 @@ for (const p of PAGES) {
 // Workspace pages need a logged-in customer.
 const email = `mob-${Date.now()}@example.com`;
 await page.goto(BASE + '/account');
+await page.click('button:has-text("Register")');
+await page.waitForTimeout(300);
 await page.fill('#acct-email', email);
 await page.fill('#acct-password', 'test-pass-123');
+await page.check('#acct-consent');
 await page.click('button[type=submit]');
 await page.waitForTimeout(1200);
 
-for (const p of ['/workspace', '/workspace/farms', '/workspace/ranking', '/workspace/alerts', '/workspace/activities']) {
+for (const p of ['/workspace', '/workspace/farms', '/workspace/ranking', '/workspace/alerts', '/workspace/activities', '/workspace/yield', '/workspace/reports', '/workspace/notifications', '/workspace/team', '/workspace/integrations', '/workspace/help', '/workspace/profile']) {
   await page.goto(BASE + p, { waitUntil: 'domcontentloaded' });
   await page.waitForTimeout(600);
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);

@@ -73,6 +73,40 @@ const ENDPOINTS = [
     desc: 'Ask the AI Farm Advisor. Answers are grounded in your workspace data where available.',
     body: '{ "message": "What should I check this week?" }',
   },
+  {
+    method: 'GET', path: '/api/v1/yields',
+    desc: 'List yield forecasts for your farms. Filter with ?farm_id=3.', body: null,
+  },
+  {
+    method: 'POST', path: '/api/v1/yields',
+    desc: 'Record a yield forecast (crop, season, forecast yield, quality risk, harvest window).',
+    body: '{ "farm_id": 3, "crop": "Potato", "forecast_yield": 42.5 }',
+  },
+  {
+    method: 'PATCH', path: '/api/v1/yields',
+    desc: 'Enter the actual yield against a forecast after harvest.',
+    body: '{ "id": 7, "actual_yield": 40.1 }',
+  },
+  {
+    method: 'GET', path: '/api/v1/export?type=farms',
+    desc: 'Download a CSV export. Types: farms, alerts, activities, yields, ranking, season-report.', body: null,
+  },
+  {
+    method: 'GET', path: '/api/v1/team',
+    desc: 'List team members and roles. POST invites, PATCH changes a role, DELETE removes.', body: null,
+  },
+  {
+    method: 'GET', path: '/api/v1/tickets',
+    desc: 'Support tickets. POST raises one; /api/v1/tickets/:id adds replies and closes.', body: null,
+  },
+  {
+    method: 'GET', path: '/api/v1/notifications',
+    desc: 'In-app notification history. PATCH marks all read.', body: null,
+  },
+  {
+    method: 'GET', path: '/api/v1/api-keys',
+    desc: 'List your API keys (masked) and recent usage. POST creates a key — the full key is shown once.', body: null,
+  },
 ];
 
 const METHOD_COLOR = { GET: 'var(--green)', POST: '#7cc4ff', PUT: '#ffc857', PATCH: '#ffc857', DELETE: '#ff6b6b' };
@@ -90,10 +124,11 @@ export default async function DevelopersPage() {
         <div className="container prose">
           <h2>Authentication</h2>
           <p>
-            All <code>/api/v1/*</code> endpoints require a customer session. Sign in with your ELAI account
-            email and password at <code>POST /api/v1/auth/login</code>; the response sets a signed, httpOnly
-            session cookie valid for 7 days. Every subsequent request carries that cookie automatically —
-            there are no API keys to manage during early access. Requests without a valid session return
+            All <code>/api/v1/*</code> endpoints accept either a customer session cookie or an API key.
+            Sign in with your ELAI account email and password at <code>POST /api/v1/auth/login</code>; the
+            response sets a signed, httpOnly session cookie valid for 7 days. For server-to-server integrations,
+            create an API key under <a href="/workspace/integrations" style={{ color: 'var(--green)' }}>Workspace → Integrations &amp; API</a>{' '}
+            and send it as <code>Authorization: Bearer elai_…</code>. Requests without valid credentials return
             <code> 401 Authentication required.</code>
           </p>
 
@@ -137,6 +172,9 @@ curl -c cookies.txt -X POST https://YOUR-DEPLOYMENT/api/v1/auth/login \\
 
 # 2. List your farms
 curl -b cookies.txt https://YOUR-DEPLOYMENT/api/v1/farms
+
+# 2b. …or use an API key for server-to-server calls
+curl -H 'Authorization: Bearer elai_…' https://YOUR-DEPLOYMENT/api/v1/farms
 
 # 3. Create a farm with a boundary
 curl -b cookies.txt -X POST https://YOUR-DEPLOYMENT/api/v1/farms \\

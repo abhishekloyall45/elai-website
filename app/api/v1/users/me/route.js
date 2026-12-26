@@ -4,12 +4,13 @@
 import { requireCustomer, badRequest } from '../../../../../lib/v1-guard.mjs';
 import { findCustomerById, getCustomerProfile, saveCustomerProfile, updateCustomerPassword, logAuthEvent } from '../../../../../lib/db.mjs';
 
-export async function GET() {
-  const { session, error } = await requireCustomer();
+export async function GET(req) {
+  const { session, error } = await requireCustomer(req);
   if (error) return error;
   const customer = await findCustomerById(session.id);
   if (!customer) return Response.json({ ok: false, error: 'Account not found.' }, { status: 404 });
   const profile = (await getCustomerProfile(session.id)) || {};
+  const prefs = safeJson(profile.preferences, {});
   return Response.json({
     ok: true,
     user: {
@@ -22,14 +23,15 @@ export async function GET() {
       language: profile.language || 'en',
       timezone: profile.timezone || '',
       created_at: customer.created_at,
-      preferences: safeJson(profile.preferences, {}),
+      plan: prefs.plan || 'standard',
+      preferences: prefs,
       notification_preferences: safeJson(profile.notification_preferences, {}),
     },
   });
 }
 
 export async function PUT(req) {
-  const { session, error } = await requireCustomer();
+  const { session, error } = await requireCustomer(req);
   if (error) return error;
   const body = await req.json().catch(() => null);
   if (!body) return badRequest('Invalid request body.');
@@ -37,6 +39,10 @@ export async function PUT(req) {
   const existing = (await getCustomerProfile(session.id)) || {};
   const existingPrefs = safeJson(existing.preferences, {});
   const existingNotif = safeJson(existing.notification_preferences, {});
+  const PLANS = ['standard', 'enterprise', 'programme'];
+  const nextPlan = body.plan !== undefined
+    ? (PLANS.includes(body.plan) ? body.plan : (existingPrefs.plan || 'standard'))
+    : (existingPrefs.plan || 'standard');
 
   await saveCustomerProfile(session.id, {
     display_name: body.display_name !== undefined ? body.display_name : (existing.display_name || ''),
@@ -44,14 +50,15 @@ export async function PUT(req) {
     mobile: body.mobile !== undefined ? body.mobile : (existing.mobile || ''),
     language: body.language !== undefined ? body.language : (existing.language || 'en'),
     timezone: body.timezone !== undefined ? body.timezone : (existing.timezone || ''),
-    preferences: { ...existingPrefs, ...(body.preferences && typeof body.preferences === 'object' ? body.preferences : {}) },
+    preferences: { ...existingPrefs, plan: nextPlan, ...(body.preferences && typeof body.preferences === 'object' ? body.preferences : {}) },
     notification_preferences: { ...existingNotif, ...(body.notification_preferences && typeof body.notification_preferences === 'object' ? body.notification_preferences : {}) },
   });
+  if (body.plan !== undefined) await logAuthEvent(session.id, 'plan_changed', `Plan preference → ${nextPlan}`);
   return Response.json({ ok: true });
 }
 
 export async function POST(req) {
-  const { session, error } = await requireCustomer();
+  const { session, error } = await requireCustomer(req);
   if (error) return error;
   const body = await req.json().catch(() => null);
   if (!body) return badRequest('Invalid request body.');

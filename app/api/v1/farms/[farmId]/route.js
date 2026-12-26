@@ -3,8 +3,8 @@
 import { requireCustomer, badRequest } from '../../../../../lib/v1-guard.mjs';
 import { getFarm, updateFarm, deleteFarm, logAuthEvent } from '../../../../../lib/db.mjs';
 
-export async function GET(_req, { params }) {
-  const { session, error } = await requireCustomer();
+export async function GET(req, { params }) {
+  const { session, error } = await requireCustomer(req);
   if (error) return error;
   const { farmId } = await params;
   const farm = await getFarm(session.id, Number(farmId));
@@ -13,7 +13,7 @@ export async function GET(_req, { params }) {
 }
 
 export async function PUT(req, { params }) {
-  const { session, error } = await requireCustomer();
+  const { session, error } = await requireCustomer(req);
   if (error) return error;
   const { farmId } = await params;
   const body = await req.json().catch(() => null);
@@ -28,7 +28,7 @@ export async function PUT(req, { params }) {
 }
 
 export async function DELETE(_req, { params }) {
-  const { session, error } = await requireCustomer();
+  const { session, error } = await requireCustomer(req);
   if (error) return error;
   const { farmId } = await params;
   const ok = await deleteFarm(session.id, Number(farmId));

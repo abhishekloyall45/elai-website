@@ -6,7 +6,7 @@ import { cookies } from 'next/headers';
 import { CUSTOMER_COOKIE } from '../../../../../../lib/customer-auth.mjs';
 
 export async function POST(req) {
-  const { session, error } = await requireCustomer();
+  const { session, error } = await requireCustomer(req);
   if (error) return error;
   const body = await req.json().catch(() => ({}));
   const confirm = String(body.confirm || '').trim().toUpperCase();

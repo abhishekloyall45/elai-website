@@ -6,7 +6,7 @@ import { listFarms, listAlerts } from '../../../../../lib/db.mjs';
 import { aiChatReply } from '../../../../../lib/ai-chat.mjs';
 
 export async function POST(req) {
-  const { session, error } = await requireCustomer();
+  const { session, error } = await requireCustomer(req);
   if (error) return error;
   const body = await req.json().catch(() => null);
   if (!body) return badRequest('Invalid request body.');

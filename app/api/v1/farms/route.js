@@ -4,15 +4,15 @@ import { requireCustomer, badRequest } from '../../../../lib/v1-guard.mjs';
 import { listFarms, createFarm, logAuthEvent } from '../../../../lib/db.mjs';
 import { validateGeoJsonBoundary } from '../../../../lib/geojson.mjs';
 
-export async function GET() {
-  const { session, error } = await requireCustomer();
+export async function GET(req) {
+  const { session, error } = await requireCustomer(req);
   if (error) return error;
   const farms = await listFarms(session.id);
   return Response.json({ ok: true, farms });
 }
 
 export async function POST(req) {
-  const { session, error } = await requireCustomer();
+  const { session, error } = await requireCustomer(req);
   if (error) return error;
   const body = await req.json().catch(() => null);
   if (!body) return badRequest('Invalid request body.');

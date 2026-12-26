@@ -6,7 +6,7 @@ import { listActivities, createActivity } from '../../../../lib/db.mjs';
 const TYPES = ['irrigation', 'fertilisation', 'spraying', 'scouting', 'harvest', 'other'];
 
 export async function GET(req) {
-  const { session, error } = await requireCustomer();
+  const { session, error } = await requireCustomer(req);
   if (error) return error;
   const { searchParams } = new URL(req.url);
   const farmId = searchParams.get('farm_id');
@@ -15,7 +15,7 @@ export async function GET(req) {
 }
 
 export async function POST(req) {
-  const { session, error } = await requireCustomer();
+  const { session, error } = await requireCustomer(req);
   if (error) return error;
   const body = await req.json().catch(() => null);
   if (!body) return badRequest('Invalid request body.');

@@ -7,6 +7,13 @@ const NOTIF_KEYS = [
   ['email_alerts', 'Email me when a new alert is raised'],
   ['email_digest', 'Weekly summary email of farm activity'],
   ['sms_alerts', 'SMS for critical alerts only'],
+  ['in_app', 'In-app notification history'],
+];
+
+const PLANS = [
+  { id: 'standard', name: 'Standard', price: 'Included', blurb: 'Workspace, farm monitoring, alerts and CSV exports.' },
+  { id: 'enterprise', name: 'Enterprise', price: 'On request', blurb: 'API access, team roles, scheduled reports and priority support.' },
+  { id: 'programme', name: 'Programme', price: 'On request', blurb: 'Multi-region programmes with dedicated agronomy support and custom integrations.' },
 ];
 
 export default function ProfileManager() {
@@ -19,6 +26,8 @@ export default function ProfileManager() {
   const [pwMsg, setPwMsg] = useState('');
   const [notif, setNotif] = useState({});
   const [notifMsg, setNotifMsg] = useState('');
+  const [plan, setPlan] = useState('');
+  const [planMsg, setPlanMsg] = useState('');
   const [busy, setBusy] = useState(false);
   const [deleting, setDeleting] = useState(false);
 
@@ -41,6 +50,7 @@ export default function ProfileManager() {
             timezone: u.user.timezone || '',
           });
           setNotif(u.user.notification_preferences || {});
+          setPlan(u.user.plan || 'standard');
         }
         setEvents(a.ok ? a.events : []);
       } catch { /* ignore */ }
@@ -104,6 +114,18 @@ export default function ProfileManager() {
     } catch {
       setNotifMsg('Network error.');
     }
+  }
+
+  async function savePlan(next) {
+    setPlan(next);
+    setPlanMsg('');
+    const res = await fetch('/api/v1/users/me', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ plan: next }),
+    });
+    const data = await res.json();
+    setPlanMsg(data.ok ? `✓ Plan preference saved (${next}). Your account team will confirm billing arrangements.` : (data.error || 'Save failed.'));
   }
 
   async function deleteAccount() {
@@ -243,6 +265,27 @@ export default function ProfileManager() {
             </table>
           </div>
         )}
+      </div>
+
+      <div className="admin-card">
+        <h3>Plan &amp; billing</h3>
+        <p className="sub" style={{ marginBottom: 16 }}>
+          Current plan preference: <b style={{ color: 'var(--green)' }}>{plan || 'standard'}</b>. Invoices appear here
+          once billing is connected to your account.
+        </p>
+        <div className="stats-grid" style={{ marginTop: 0, marginBottom: 16 }}>
+          {PLANS.map((p) => (
+            <div key={p.id} className="admin-card" style={{ marginBottom: 0, borderColor: plan === p.id ? 'rgba(61,220,132,0.5)' : undefined }}>
+              <h3 style={{ margin: '0 0 6px' }}>{p.name} {plan === p.id && <span className="badge on">current</span>}</h3>
+              <p style={{ margin: '0 0 6px', color: 'var(--green)', fontWeight: 600 }}>{p.price}</p>
+              <p className="sub" style={{ margin: '0 0 12px', flex: 1 }}>{p.blurb}</p>
+              {plan !== p.id && (
+                <button className="btn btn-sm" onClick={() => savePlan(p.id)}>Choose {p.name}</button>
+              )}
+            </div>
+          ))}
+        </div>
+        {planMsg && <div className={`form-msg ${planMsg.startsWith('✓') ? 'ok' : 'err'}`} role="status">{planMsg}</div>}
       </div>
 
       <div className="admin-card" style={{ borderColor: 'rgba(255,107,107,0.35)' }}>

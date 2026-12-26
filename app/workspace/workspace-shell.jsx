@@ -8,8 +8,14 @@ const LINKS = [
   { href: '/workspace/ranking', label: '🏆 Field Ranking' },
   { href: '/workspace/alerts', label: '🚨 Alerts' },
   { href: '/workspace/activities', label: '📋 Activities' },
+  { href: '/workspace/yield', label: '📈 Yield Prediction' },
+  { href: '/workspace/reports', label: '📄 Reports & Exports' },
+  { href: '/workspace/notifications', label: '🔔 Notifications' },
+  { href: '/workspace/team', label: '👥 Team & Roles' },
+  { href: '/workspace/integrations', label: '🔌 Integrations & API' },
   { href: '/workspace/advisor', label: '🤖 AI Advisor' },
-  { href: '/workspace/profile', label: '👤 My Profile' },
+  { href: '/workspace/profile', label: '👤 Profile & Plan' },
+  { href: '/workspace/help', label: '🛟 Help & Support' },
 ];
 
 export default function WorkspaceShell({ active, user, children }) {

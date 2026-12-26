@@ -148,5 +148,99 @@ console.log('== Nav links ==');
   check('footer links to workspace for customers', home.text.includes('href="/workspace"'));
 }
 
+console.log('== Customer panel modules (PDF spec) ==');
+{
+  const login = await post('/api/v1/auth/login', { email: testEmail, password: 'newpass-12345' });
+  const cookie = (login.headers.getSetCookie?.() || []).map((c) => c.split(';')[0]).join('; ');
+  const authed = { headers: { Cookie: cookie } };
+
+  // Module 6: yield prediction
+  const y = await post('/api/v1/yields', { farm_id: 0, season_name: 'Rabi 2026', crop: 'Potato', forecast_yield: 40, unit: 't/ha', quality_risk: 'low', harvest_window: 'Mar-Apr', confidence: 'high' }, authed);
+  check('yield forecast recorded', y.status === 201 && y.json?.ok === true, JSON.stringify(y.json));
+  const ys = await get('/api/v1/yields', authed);
+  check('yield forecasts listed', ys.status === 200 && Array.isArray(ys.json?.forecasts) && ys.json.forecasts.length >= 1);
+  const yid = ys.json?.forecasts?.[0]?.id;
+  const ya = await fetch(BASE + '/api/v1/yields', { method: 'PATCH', headers: { 'Content-Type': 'application/json', Cookie: cookie }, body: JSON.stringify({ id: yid, actual_yield: 38.5 }) });
+  check('actual yield recorded', ya.status === 200 && (await ya.json())?.ok === true);
+
+  // Module 10: team & roles
+  const inv = await post('/api/v1/team', { email: `officer-${stamp}@example.com`, name: 'Field Officer', role: 'field_officer' }, authed);
+  check('team invite recorded', inv.status === 201 && inv.json?.ok === true, JSON.stringify(inv.json));
+  const self = await post('/api/v1/team', { email: testEmail, role: 'viewer' }, authed);
+  check('cannot invite own address', self.status === 400);
+  const team = await get('/api/v1/team', authed);
+  check('team listed', team.status === 200 && Array.isArray(team.json?.members) && team.json.members.length >= 1);
+  const mid = team.json?.members?.[0]?.id;
+  const roleChg = await fetch(BASE + '/api/v1/team', { method: 'PATCH', headers: { 'Content-Type': 'application/json', Cookie: cookie }, body: JSON.stringify({ id: mid, role: 'manager' }) });
+  check('team role changed', roleChg.status === 200 && (await roleChg.json())?.ok === true);
+  const memDel = await fetch(BASE + `/api/v1/team?id=${mid}`, { method: 'DELETE', headers: { Cookie: cookie } });
+  check('team member removed', memDel.status === 200 && (await memDel.json())?.ok === true);
+
+  // Module 13: support tickets
+  const t = await post('/api/v1/tickets', { subject: 'Test ticket', body: 'Please check my farm data.', category: 'data' }, authed);
+  check('ticket raised', t.status === 201 && t.json?.ok === true, JSON.stringify(t.json));
+  const tid = t.json?.id;
+  const tickets = await get('/api/v1/tickets', authed);
+  check('tickets listed', tickets.status === 200 && Array.isArray(tickets.json?.tickets) && tickets.json.tickets.length >= 1);
+  const rep = await post(`/api/v1/tickets/${tid}`, { body: 'Additional detail from customer.' }, authed);
+  check('ticket reply added', rep.status === 201 && rep.json?.ok === true);
+  const close = await fetch(BASE + `/api/v1/tickets/${tid}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json', Cookie: cookie }, body: JSON.stringify({ status: 'closed' }) });
+  check('ticket closed', close.status === 200 && (await close.json())?.ok === true);
+
+  // Module 9: notifications
+  const n = await post('/api/v1/notifications', { type: 'test', title: 'Test notification', body: 'hello' }, authed);
+  check('notification recorded', n.status === 201 && n.json?.ok === true);
+  const ns = await get('/api/v1/notifications', authed);
+  check('notifications listed', ns.status === 200 && Array.isArray(ns.json?.notifications) && ns.json.notifications.length >= 1);
+  const nread = await fetch(BASE + '/api/v1/notifications', { method: 'PATCH', headers: { Cookie: cookie } });
+  check('notifications marked read', nread.status === 200 && (await nread.json())?.ok === true);
+
+  // Module 11: API keys — create, use via Bearer, revoke
+  const k = await post('/api/v1/api-keys', { label: 'E2E test key' }, authed);
+  check('API key created', k.status === 201 && /^elai_/.test(k.json?.key || ''), JSON.stringify(k.json));
+  const keyAuth = { headers: { Authorization: `Bearer ${k.json?.key}` } };
+  const viaKey = await get('/api/v1/farms', keyAuth);
+  check('farms API works with Bearer key', viaKey.status === 200 && viaKey.json?.ok === true);
+  const badKey = await get('/api/v1/farms', { headers: { Authorization: 'Bearer elai_deadbeef' } });
+  check('invalid Bearer key rejected 401', badKey.status === 401);
+  const keys = await get('/api/v1/api-keys', authed);
+  check('API keys + usage listed', keys.status === 200 && Array.isArray(keys.json?.keys) && keys.json.keys.length >= 1 && Array.isArray(keys.json?.usage));
+  const rev = await fetch(BASE + `/api/v1/api-keys?id=${k.json?.id}`, { method: 'DELETE', headers: { Cookie: cookie } });
+  check('API key revoked', rev.status === 200 && (await rev.json())?.ok === true);
+  const afterRev = await get('/api/v1/farms', keyAuth);
+  check('revoked key rejected 401', afterRev.status === 401);
+
+  // Module 8: exports
+  for (const type of ['farms', 'alerts', 'activities', 'yields', 'ranking', 'season-report']) {
+    const res = await fetch(`${BASE}/api/v1/export?type=${type}`, { headers: { Cookie: cookie } });
+    const cd = res.headers.get('content-disposition') || '';
+    check(`export ${type} downloads CSV`, res.status === 200 && (res.headers.get('content-type') || '').includes('text/csv') && cd.includes('.csv'));
+  }
+  const badExport = await get('/api/v1/export?type=nope', authed);
+  check('unknown export type rejected', badExport.status === 400);
+
+  // Module 12: plan preference
+  const plan = await fetch(BASE + '/api/v1/users/me', { method: 'PUT', headers: { 'Content-Type': 'application/json', Cookie: cookie }, body: JSON.stringify({ plan: 'enterprise' }) });
+  check('plan preference saved', plan.status === 200 && (await plan.json())?.ok === true);
+  const me = await get('/api/v1/users/me', authed);
+  check('plan reflected in profile', me.json?.user?.plan === 'enterprise', JSON.stringify(me.json?.user?.plan));
+
+  // Module 5: alert response window + field notes
+  const alerts = await get('/api/v1/alerts', authed);
+  check('alerts listed (may be empty)', alerts.status === 200 && Array.isArray(alerts.json?.alerts));
+
+  // Workspace pages render
+  for (const p of ['/workspace', '/workspace/yield', '/workspace/reports', '/workspace/notifications', '/workspace/team', '/workspace/integrations', '/workspace/help', '/workspace/profile', '/workspace/farms', '/workspace/alerts', '/workspace/ranking']) {
+    const page = await get(p, { headers: { Cookie: cookie } });
+    check(`page ${p} renders`, page.status === 200);
+  }
+
+  // Unauthenticated access to new APIs is blocked
+  for (const p of ['/api/v1/team', '/api/v1/tickets', '/api/v1/yields', '/api/v1/notifications', '/api/v1/api-keys']) {
+    const un = await get(p);
+    check(`${p} unauth 401`, un.status === 401);
+  }
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);
