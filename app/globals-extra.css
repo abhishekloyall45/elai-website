@@ -6,6 +6,12 @@
 .three-hero { position: absolute; inset: 0; z-index: 0; }
 .three-band { height: 420px; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: radial-gradient(ellipse at 50% 120%, rgba(23,163,92,0.16), transparent 65%), var(--bg-2); }
 
+/* ---------- CSS-3D tilt cards ---------- */
+.tilt-card { transform-style: preserve-3d; transition: transform .18s ease-out; will-change: transform; }
+@media (prefers-reduced-motion: reduce) {
+  .tilt-card { transform: none !important; transition: none; }
+}
+
 /* ---------- page hero (inner pages) ---------- */
 .page-hero {
   position: relative;

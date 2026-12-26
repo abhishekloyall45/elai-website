@@ -1,6 +1,7 @@
 import PageChrome from '../../components/PageChrome.jsx';
 import HeroField3D from '../../components/three/HeroField3D.jsx';
 import FieldTerrain3D from '../../components/three/FieldTerrain3D.jsx';
+import YieldBars3D from '../../components/three/YieldBars3D.jsx';
 import Reveal from '../../components/Reveal.jsx';
 import ContactForm from '../../components/ContactForm.jsx';
 import { getSettings } from '../../lib/db.mjs';
@@ -138,6 +139,18 @@ export default async function AppPage() {
             <p className="section-sub reveal">Every enrolled field is continuously scanned. This is what crop-health intelligence looks like as a living landscape — drag-free, always moving.</p>
             <div className="three-band reveal" style={{ marginTop: 40 }}>
               <FieldTerrain3D />
+            </div>
+          </div>
+        </section>
+
+        {/* Yield ranking bars band */}
+        <section className="section" style={{ background: 'var(--bg-2)' }}>
+          <div className="container">
+            <p className="section-eyebrow reveal">Field ranking</p>
+            <h2 className="reveal">Every field, ranked in three dimensions.</h2>
+            <p className="section-sub reveal">One trustworthy view of your whole cohort — each bar is a field, rising and falling with the season.</p>
+            <div className="three-band reveal" style={{ marginTop: 40 }}>
+              <YieldBars3D />
             </div>
           </div>
         </section>

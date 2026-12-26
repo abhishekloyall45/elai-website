@@ -9,6 +9,7 @@ import ContactForm from '../components/ContactForm.jsx';
 import HeroField3D from '../components/three/HeroField3D.jsx';
 import NeuralScene from '../components/three/NeuralScene.jsx';
 import FieldTerrain3D from '../components/three/FieldTerrain3D.jsx';
+import TiltCard from '../components/three/TiltCard.jsx';
 import { getSiteData } from '../lib/site-data.mjs';
 import { PUBLIC_LINKS, PUBLIC_CTA } from '../lib/nav-links.js';
 import { listFaqs } from '../lib/db.mjs';
@@ -186,11 +187,13 @@ export default async function Home() {
             </div>
             <div className="cap-grid">
               {caps.map((c, i) => (
-                <article key={c.id} className={`cap-card reveal reveal-d${Math.min((i % 4) + 1, 4)}`}>
-                  <span className="cap-icon" aria-hidden="true">{c.icon}</span>
-                  <h3>{c.title}</h3>
-                  <p>{c.description}</p>
-                </article>
+                <TiltCard key={c.id} className={`reveal reveal-d${Math.min((i % 4) + 1, 4)}`}>
+                  <article className="cap-card">
+                    <span className="cap-icon" aria-hidden="true">{c.icon}</span>
+                    <h3>{c.title}</h3>
+                    <p>{c.description}</p>
+                  </article>
+                </TiltCard>
               ))}
             </div>
           </div>

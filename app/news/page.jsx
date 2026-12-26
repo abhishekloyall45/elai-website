@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import PageChrome from '../../components/PageChrome.jsx';
 import HeroField3D from '../../components/three/HeroField3D.jsx';
+import YieldBars3D from '../../components/three/YieldBars3D.jsx';
 import { getSettings, listPosts } from '../../lib/db.mjs';
 
 export const revalidate = 60;
@@ -58,6 +59,15 @@ export default async function NewsIndexPage() {
                 ))}
               </div>
             )}
+          </div>
+        </section>
+        <section className="section" style={{ background: 'var(--bg-2)' }}>
+          <div className="container">
+            <p className="section-eyebrow reveal">The season in numbers</p>
+            <h2 className="reveal">Yields, moving in real time.</h2>
+            <div className="three-band reveal" style={{ marginTop: 40 }}>
+              <YieldBars3D />
+            </div>
           </div>
         </section>
       </PageChrome>

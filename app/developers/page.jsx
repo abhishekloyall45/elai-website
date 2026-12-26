@@ -1,4 +1,5 @@
 import PageChrome from '../../components/PageChrome.jsx';
+import DataStreams3D from '../../components/three/DataStreams3D.jsx';
 import { getSettings } from '../../lib/db.mjs';
 
 export const revalidate = 3600;
@@ -119,6 +120,7 @@ export default async function DevelopersPage() {
       eyebrow="API & Developers"
       title="Plug ELAI into your stack."
       lead="The customer API behind the workspace — farms, alerts, activities and the AI advisor — available to every registered account. Same endpoints the web app uses."
+      canvas={<div className="three-hero"><DataStreams3D /></div>}
     >
       <section className="section">
         <div className="container prose">
