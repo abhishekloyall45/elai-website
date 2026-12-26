@@ -59,12 +59,12 @@ export default function CasesManager({ rows }) {
       <div className="admin-card">
         <h3>{editing ? `Edit: ${editing.title || 'new case'}` : 'Add new case study'}</h3>
         <form className="form" onSubmit={save}>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14 }}>
+          <div className="form-grid">
             {field('eyebrow', 'Eyebrow (e.g. Proven · Potato · Agroland Egypt)')}
             {field('slug', 'Slug (auto from title if blank)')}
           </div>
           {field('title', 'Title')}
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 14 }}>
+          <div className="form-grid">
             {field('crop', 'Crop')}
             {field('region', 'Region')}
             <div>
@@ -76,11 +76,11 @@ export default function CasesManager({ rows }) {
             </div>
           </div>
           {field('summary', 'Summary', 'textarea')}
-          <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: 14 }}>
+          <div className="form-grid">
             {field('quote', 'Testimonial quote', 'textarea')}
             {field('quote_author', 'Quote author')}
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr 1fr 1fr 1fr', gap: 14 }}>
+          <div className="form-grid">
             {field('metric_1_value', 'Metric 1 value')}
             {field('metric_1_label', 'Metric 1 label')}
             {field('metric_2_value', 'Metric 2 value')}
@@ -88,7 +88,7 @@ export default function CasesManager({ rows }) {
             {field('metric_3_value', 'Metric 3 value')}
             {field('metric_3_label', 'Metric 3 label')}
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr 1fr', gap: 14 }}>
+          <div className="form-grid">
             {field('image_url', 'Image URL (optional)')}
             <div>
               <label>Sort order</label>
@@ -108,7 +108,7 @@ export default function CasesManager({ rows }) {
 
       <div className="admin-card">
         <h3>All case studies ({rows.length})</h3>
-        <table className="admin-table">
+        <div className="table-scroll"><table className="admin-table wide">
           <thead><tr><th>Title</th><th>Crop / Region</th><th>Status</th><th>Order</th><th></th></tr></thead>
           <tbody>
             {rows.map((r) => (
@@ -124,7 +124,7 @@ export default function CasesManager({ rows }) {
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       </div>
     </>
   );

@@ -145,7 +145,7 @@ export default function UsersTable({ rows }) {
         <h3>Create a user</h3>
         <p className="sub" style={{ marginBottom: 16 }}>Create a customer account on their behalf. They can log in at /account with these credentials.</p>
         <form className="form" onSubmit={createUser} noValidate>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14 }}>
+          <div className="form-grid">
             <div>
               <label htmlFor="new-email">Email</label>
               <input
@@ -205,7 +205,7 @@ export default function UsersTable({ rows }) {
         ) : filtered.length === 0 ? (
           <p style={{ color: 'var(--text-dim)' }}>No users match your search.</p>
         ) : (
-          <table className="admin-table">
+          <div className="table-scroll"><table className="admin-table wide">
             <thead><tr><th>ID</th><th>Registered</th><th>Name</th><th>Email</th><th>Status</th><th>Actions</th></tr></thead>
             <tbody>
               {filtered.map((r) => (
@@ -236,7 +236,7 @@ export default function UsersTable({ rows }) {
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         )}
       </div>
     </>

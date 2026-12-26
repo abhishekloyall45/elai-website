@@ -43,7 +43,7 @@ export default function StatsManager({ rows }) {
       <div className="admin-card">
         <h3>{editing ? `Edit stat #${editing.id || 'new'}` : 'Add new stat'}</h3>
         <form className="form" onSubmit={save}>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: 14 }}>
+          <div className="form-grid">
             <div>
               <label>Value (e.g. 1,000+)</label>
               <input value={form.value} onChange={(e) => setForm({ ...form, value: e.target.value })} required />
@@ -74,7 +74,7 @@ export default function StatsManager({ rows }) {
 
       <div className="admin-card">
         <h3>All stats ({rows.length})</h3>
-        <table className="admin-table">
+        <div className="table-scroll"><table className="admin-table">
           <thead><tr><th>Value</th><th>Label</th><th>Description</th><th>Order</th><th>Status</th><th></th></tr></thead>
           <tbody>
             {rows.map((r) => (
@@ -91,7 +91,7 @@ export default function StatsManager({ rows }) {
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       </div>
     </>
   );

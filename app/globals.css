@@ -245,7 +245,8 @@ img { max-width: 100%; display: block; }
 
 /* ---------- Admin ---------- */
 .admin-shell { display: grid; grid-template-columns: 240px 1fr; min-height: 100vh; }
-@media (max-width: 860px) { .admin-shell { grid-template-columns: 1fr; } }
+/* grid items default to min-width:auto — a wide table inside would blow out the track */
+.admin-shell > * { min-width: 0; }
 .admin-side { background: var(--bg-2); border-right: 1px solid var(--border); padding: 24px 16px; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
 .admin-side .brand { display: block; margin-bottom: 28px; padding: 0 10px; }
 .admin-nav a { display: block; padding: 11px 14px; border-radius: 10px; color: var(--text-dim); font-size: 0.95rem; margin-bottom: 4px; transition: background .2s, color .2s; }
@@ -269,3 +270,49 @@ img { max-width: 100%; display: block; }
 .login-card { width: min(400px, 100%); border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); padding: 40px; }
 .login-card h1 { font-size: 1.5rem; margin-bottom: 24px; text-align: center; }
 .login-brand { display: flex; align-items: center; justify-content: center; margin-bottom: 20px; }
+@media (max-width: 860px) {
+  .admin-shell { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  .admin-side { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--border); padding: 14px 16px; }
+  .admin-side .brand { margin-bottom: 12px; }
+  .admin-nav { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .admin-nav a { margin-bottom: 0; padding: 8px 12px; font-size: 0.85rem; }
+  .admin-nav .btn-danger { margin-top: 0 !important; width: auto !important; }
+  .admin-main { padding: 20px 14px; }
+  .admin-main h1 { font-size: 1.4rem; }
+}
+
+/* ---------- Responsive helpers ---------- */
+/* Admin form grids collapse to a single column on narrow screens */
+.form-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); }
+/* Admin data tables scroll horizontally instead of breaking the layout */
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
+.table-scroll > .admin-table { min-width: 640px; }
+.table-scroll > .admin-table.wide { min-width: 860px; }
+@media (max-width: 700px) {
+  /* below this width the table scrolls inside .table-scroll instead of stretching the page */
+  .table-scroll > .admin-table, .table-scroll > .admin-table.wide { min-width: 0; }
+}
+@media (max-width: 560px) {
+  .admin-card { padding: 16px 14px; }
+  .admin-table { font-size: 0.85rem; }
+  .admin-table th, .admin-table td { padding: 10px 8px; }
+  .hero-content { padding: 100px 0 72px; }
+  .hero-eyebrow { font-size: 0.72rem; padding: 6px 14px; letter-spacing: 0.12em; }
+  .btn { padding: 13px 24px; font-size: 0.95rem; }
+  .stats-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .stat-card { padding: 20px 16px; }
+  .news-grid { grid-template-columns: 1fr; }
+  .cap-grid { grid-template-columns: 1fr; }
+  .plan-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+  .globe-wrap { height: 380px; }
+  .three-band { height: 300px; }
+  .case-metrics { gap: 18px; }
+  .timeline-step { grid-template-columns: 36px 1fr; gap: 14px; }
+  .timeline-step .num { width: 36px; height: 36px; font-size: 0.9rem; }
+  .timeline::before { left: 17px; }
+}
+@media (max-width: 380px) {
+  .stats-grid { grid-template-columns: 1fr; }
+  .hero h1 { font-size: clamp(2.4rem, 11vw, 3rem); }
+}

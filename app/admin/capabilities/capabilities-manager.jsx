@@ -43,7 +43,7 @@ export default function CapabilitiesManager({ rows }) {
       <div className="admin-card">
         <h3>{editing ? 'Edit capability' : 'Add new capability'}</h3>
         <form className="form" onSubmit={save}>
-          <div style={{ display: 'grid', gridTemplateColumns: '100px 1fr 120px', gap: 14 }}>
+          <div className="form-grid">
             <div>
               <label>Icon (emoji)</label>
               <input value={form.icon} onChange={(e) => setForm({ ...form, icon: e.target.value })} />
@@ -74,7 +74,7 @@ export default function CapabilitiesManager({ rows }) {
 
       <div className="admin-card">
         <h3>All capabilities ({rows.length})</h3>
-        <table className="admin-table">
+        <div className="table-scroll"><table className="admin-table">
           <thead><tr><th>Icon</th><th>Title</th><th>Description</th><th>Order</th><th>Status</th><th></th></tr></thead>
           <tbody>
             {rows.map((r) => (
@@ -91,7 +91,7 @@ export default function CapabilitiesManager({ rows }) {
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       </div>
     </>
   );

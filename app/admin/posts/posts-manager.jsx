@@ -45,7 +45,7 @@ export default function PostsManager({ rows }) {
       <div className="admin-card">
         <h3>{editing ? 'Edit post' : 'New post'}</h3>
         <form className="form" onSubmit={save}>
-          <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: 14 }}>
+          <div className="form-grid">
             <div>
               <label>Title</label>
               <input value={form.title} onChange={(e) => set('title', e.target.value)} required />
@@ -55,7 +55,7 @@ export default function PostsManager({ rows }) {
               <input value={form.category} onChange={(e) => set('category', e.target.value)} placeholder="e.g. Announcement" />
             </div>
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14 }}>
+          <div className="form-grid">
             <div>
               <label>Slug (auto from title if blank)</label>
               <input value={form.slug} onChange={(e) => set('slug', e.target.value)} />
@@ -86,7 +86,7 @@ export default function PostsManager({ rows }) {
 
       <div className="admin-card">
         <h3>All posts ({rows.length})</h3>
-        <table className="admin-table">
+        <div className="table-scroll"><table className="admin-table">
           <thead><tr><th>Title</th><th>Category</th><th>Date</th><th>Status</th><th></th></tr></thead>
           <tbody>
             {rows.map((r) => (
@@ -102,7 +102,7 @@ export default function PostsManager({ rows }) {
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       </div>
     </>
   );

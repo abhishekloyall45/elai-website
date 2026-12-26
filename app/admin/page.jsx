@@ -22,7 +22,7 @@ export default async function AdminIndex() {
 
       <div className="admin-card">
         <h3>Content overview</h3>
-        <table className="admin-table">
+        <div className="table-scroll"><table className="admin-table">
           <tbody>
             <tr><td><a href="/admin/stats" style={{ color: 'var(--green)' }}>Impact stats</a></td><td>{stats.length} entries ({stats.filter(s => s.published).length} published)</td></tr>
             <tr><td><a href="/admin/cases" style={{ color: 'var(--green)' }}>Case studies</a></td><td>{cases.length} entries ({cases.filter(s => s.published).length} published)</td></tr>
@@ -32,20 +32,20 @@ export default async function AdminIndex() {
             <tr><td><a href="/admin/users" style={{ color: 'var(--green)' }}>Registered users</a></td><td>{customers.length} accounts</td></tr>
             <tr><td><a href="/admin/settings" style={{ color: 'var(--green)' }}>Site settings &amp; SEO</a></td><td>{Object.keys(settings).length} settings</td></tr>
           </tbody>
-        </table>
+        </table></div>
       </div>
 
       {leads.length > 0 && (
         <div className="admin-card">
           <h3>Latest leads</h3>
-          <table className="admin-table">
+          <div className="table-scroll"><table className="admin-table">
             <thead><tr><th>Name</th><th>Email</th><th>Org</th><th>Received</th></tr></thead>
             <tbody>
               {leads.slice(0, 5).map((l) => (
                 <tr key={l.id}><td>{l.name}</td><td>{l.email}</td><td>{l.org || '—'}</td><td>{l.created_at}</td></tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         </div>
       )}
     </AdminShell>

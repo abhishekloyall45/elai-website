@@ -21,7 +21,7 @@ export default function LeadsTable({ rows }) {
   return (
     <div className="admin-card">
       <h3>All leads ({rows.length})</h3>
-      <table className="admin-table">
+      <div className="table-scroll"><table className="admin-table wide">
         <thead><tr><th>Date</th><th>Name</th><th>Email</th><th>Phone</th><th>Org</th><th>Message</th><th></th></tr></thead>
         <tbody>
           {rows.map((r) => (
@@ -36,7 +36,7 @@ export default function LeadsTable({ rows }) {
             </tr>
           ))}
         </tbody>
-      </table>
+      </table></div>
     </div>
   );
 }

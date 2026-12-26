@@ -53,7 +53,7 @@ export default function FaqsManager({ rows }) {
             <label>Answer</label>
             <textarea value={form.answer} onChange={(e) => set('answer', e.target.value)} style={{ minHeight: 110 }} />
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: 14 }}>
+          <div className="form-grid">
             <div>
               <label>Category (e.g. General, Crops, Pricing)</label>
               <input value={form.category} onChange={(e) => set('category', e.target.value)} />
@@ -76,7 +76,7 @@ export default function FaqsManager({ rows }) {
 
       <div className="admin-card">
         <h3>All FAQs ({rows.length})</h3>
-        <table className="admin-table">
+        <div className="table-scroll"><table className="admin-table">
           <thead><tr><th>Question</th><th>Category</th><th>Order</th><th>Status</th><th></th></tr></thead>
           <tbody>
             {rows.map((r) => (
@@ -92,7 +92,7 @@ export default function FaqsManager({ rows }) {
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       </div>
     </>
   );
