@@ -24,8 +24,8 @@ const posts = [
   },
   {
     slug: 'sanghar-onion-thrips-detection', title: 'Sanghar white onion: thrips caught weeks before the ledger',
-    excerpt: '3170+ onion farms monitored. Canopy stress caught by satellite, with harvest-day detection off by 2–3 days on average.',
-    body: '3170+ onion farms. One satellite. Zero guesswork.\n\nElai caught thrips and fungal damage on the lowest-performing farm weeks before it hit the ledger — later confirmed on the ground. Top farms out-yielded it 2.5×, and harvest-day detection was off by about 2 to 3 days on average, the tightest accuracy on the platform.\n\nThe lesson from Sanghar is the 48-hour window. Farms that acted on the alert within two days protected their yield. Farms that waited paid for it at procurement.',
+    excerpt: '170+ onion farms monitored. Canopy stress caught by satellite, with harvest-day detection off by 2–3 days on average.',
+    body: 'Over 170 onion farms monitored in the Sanghar programme. One satellite. Zero guesswork.\n\nElai caught thrips and fungal damage on the lowest-performing farm weeks before it hit the ledger — later confirmed on the ground. Top farms out-yielded it 2.5×, and harvest-day detection was off by about 2 to 3 days on average, the tightest accuracy on the platform.\n\nThe lesson from Sanghar is the 48-hour window. Farms that acted on the alert within two days protected their yield. Farms that waited paid for it at procurement.',
     category: 'Programme Results', sort_order: 2, published: 1,
   },
   {

@@ -38,7 +38,10 @@ export default function DashboardView() {
   return (
     <>
       <h1>Dashboard</h1>
-      <p className="sub">Your crop intelligence workspace. Add a farm to start monitoring.</p>
+      <p className="sub">
+        Your crop intelligence workspace. Add a farm to start monitoring.
+        {' '}<a href="/workspace/ranking" style={{ color: 'var(--green)' }}>View field ranking →</a>
+      </p>
 
       <div className="stats-grid" style={{ marginTop: 8 }}>
         <div className="admin-card stat-card" style={{ marginBottom: 0 }}>

@@ -61,7 +61,7 @@ export default async function EnterprisePage() {
           <p className="section-eyebrow reveal">The idea behind it</p>
           <h2 className="reveal">It's Elai at full power — shaped to one operation. Yours.</h2>
           <p className="section-sub reveal">
-            The same satellite brain that watches 100K+ farms a week — re-tooled, re-branded and wired into your business.
+            The same deep-learning engine behind 100K+ tested farm model variations — re-tooled, re-branded and wired into your business.
           </p>
           <div className="cap-grid" style={{ marginTop: 48 }}>
             {TAILOR.map(([icon, title, body], i) => (

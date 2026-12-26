@@ -97,7 +97,7 @@ export default async function AiPlatformPage() {
         <section className="section" style={{ background: 'var(--bg-2)' }}>
           <div className="container section-cta">
             <h2 className="reveal">One brain. Every field. Every season.</h2>
-            <p className="section-sub reveal">This is what no other platform on Earth puts in one place.</p>
+            <p className="section-sub reveal">This is what few platforms put in one place — and what your farm data deserves.</p>
             <div className="cta-actions reveal">
               <a href="/contact" className="btn btn-primary">Try It Now →</a>
             </div>

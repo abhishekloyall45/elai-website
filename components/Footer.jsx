@@ -11,7 +11,7 @@ export default function Footer({ settings }) {
               <img src="/brand/elai-wordmark.png" alt="ELAI" className="brand-wordmark" />
             </div>
             <p style={{ color: 'var(--text-dim)', maxWidth: 340, fontSize: '0.95rem' }}>
-              {settings.tagline || "The world's only end-to-end satellite crop intelligence platform."}
+              {settings.tagline || 'End-to-end satellite crop intelligence — from sowing to harvest.'}
             </p>
             <div style={{ display: 'flex', gap: 14, marginTop: 18 }}>
               {settings.linkedin_url && <a href={settings.linkedin_url} target="_blank" rel="noopener noreferrer" style={{ display: 'inline' }}>LinkedIn ↗</a>}
@@ -29,9 +29,11 @@ export default function Footer({ settings }) {
             <h4>Company</h4>
             <Link href="/news">What&apos;s New</Link>
             <Link href="/contact">Contact</Link>
+            <Link href="/account">My Account</Link>
+            <Link href="/workspace">Workspace</Link>
             <Link href="/privacy">Privacy Policy</Link>
             <Link href="/terms">Terms of Use</Link>
-            <Link href="/admin">Admin</Link>
+            <Link href="/developers">API &amp; Developers</Link>
           </div>
           <div>
             <h4>Get in touch</h4>
@@ -40,7 +42,7 @@ export default function Footer({ settings }) {
           </div>
         </div>
         <div className="footer-bottom">
-          <span>{settings.copyright || '© 2020 ELAI Agritech Pvt. Ltd. All rights reserved.'}</span>
+          <span>{settings.copyright || `© ${new Date().getFullYear()} ELAI Agritech Pvt. Ltd. All rights reserved.`}</span>
           <span>Field to fryer. One source of truth.</span>
         </div>
       </div>

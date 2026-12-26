@@ -110,7 +110,7 @@ img { max-width: 100%; display: block; }
 @keyframes bob { 0%,100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, 8px); } }
 
 /* ---------- Marquee ---------- */
-.marquee { overflow: hidden; border-block: 1px solid var(--border); background: var(--bg-2); padding: 18px 0; }
+.marquee { overflow: hidden; border-block: 1px solid var(--border); background: var(--bg-2); padding: 18px 0; contain: layout paint; }
 .marquee-track { display: flex; gap: 56px; width: max-content; animation: marquee 30s linear infinite; }
 .marquee span { font-family: var(--font-display); font-size: 1rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-faint); white-space: nowrap; }
 @keyframes marquee { to { transform: translateX(-50%); } }
@@ -224,6 +224,10 @@ img { max-width: 100%; display: block; }
 .form-msg { padding: 12px 16px; border-radius: var(--radius-sm); font-size: 0.92rem; }
 .form-msg.ok { background: rgba(61,220,132,0.12); color: var(--green); border: 1px solid rgba(61,220,132,0.35); }
 .form-msg.err { background: rgba(255,107,107,0.1); color: var(--danger); border: 1px solid rgba(255,107,107,0.35); }
+.consent-row { display: flex; gap: 10px; align-items: flex-start; }
+.consent-row input[type="checkbox"] { width: 18px; flex: none; margin-top: 3px; padding: 0; }
+.consent-row label { font-weight: 400; }
+.consent-row a { color: var(--green); }
 
 /* ---------- Customer account ---------- */
 .account-card { width: min(440px, 100%); }

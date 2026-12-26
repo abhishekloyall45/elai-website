@@ -5,6 +5,7 @@ import { usePathname, useRouter } from 'next/navigation';
 const LINKS = [
   { href: '/workspace', label: '📊 Dashboard' },
   { href: '/workspace/farms', label: '🌾 Farms' },
+  { href: '/workspace/ranking', label: '🏆 Field Ranking' },
   { href: '/workspace/alerts', label: '🚨 Alerts' },
   { href: '/workspace/activities', label: '📋 Activities' },
   { href: '/workspace/advisor', label: '🤖 AI Advisor' },

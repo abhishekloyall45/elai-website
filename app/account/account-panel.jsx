@@ -7,8 +7,9 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export default function AccountPanel({ initialSession }) {
   const router = useRouter();
   const [session, setSession] = useState(initialSession);
-  const [tab, setTab] = useState('login'); // 'login' | 'register'
+  const [tab, setTab] = useState('login'); // 'login' | 'register' | 'reset'
   const [form, setForm] = useState({ email: '', password: '', name: '' });
+  const [reset, setReset] = useState({ stage: 'request', code: '', newPassword: '', confirm: '' });
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
 
@@ -67,6 +68,73 @@ export default function AccountPanel({ initialSession }) {
     router.refresh();
   }
 
+  async function submitReset(e) {
+    e.preventDefault();
+    setError('');
+    const email = form.email.trim().toLowerCase();
+    if (reset.stage === 'request') {
+      if (!EMAIL_RE.test(email)) {
+        setError('Please provide a valid email address.');
+        return;
+      }
+      setBusy(true);
+      try {
+        const res = await fetch('/api/auth/password-reset', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email }),
+        });
+        const data = await res.json();
+        if (data.ok) {
+          setReset({ stage: 'verify', code: '', newPassword: '', confirm: '' });
+          setError('');
+        } else {
+          setError(data.error || 'Reset failed.');
+        }
+      } catch {
+        setError('Network error. Please try again.');
+      } finally {
+        setBusy(false);
+      }
+      return;
+    }
+    // verify stage
+    if (!/^\d{6}$/.test(reset.code.trim())) {
+      setError('The reset code is 6 digits.');
+      return;
+    }
+    if (reset.newPassword.length < 8) {
+      setError('New password must be at least 8 characters.');
+      return;
+    }
+    if (reset.newPassword !== reset.confirm) {
+      setError('New password and confirmation do not match.');
+      return;
+    }
+    setBusy(true);
+    try {
+      const res = await fetch('/api/auth/password-reset', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, code: reset.code.trim(), password: reset.newPassword }),
+      });
+      const data = await res.json();
+      if (data.ok) {
+        setTab('login');
+        setReset({ stage: 'request', code: '', newPassword: '', confirm: '' });
+        setForm({ email: '', password: '', name: '' });
+        setError('');
+        alert('Password updated. You can now log in with your new password.');
+      } else {
+        setError(data.error || 'Reset failed.');
+      }
+    } catch {
+      setError('Network error. Please try again.');
+    } finally {
+      setBusy(false);
+    }
+  }
+
   if (session) {
     return (
       <div className="login-card account-card">
@@ -105,6 +173,73 @@ export default function AccountPanel({ initialSession }) {
         >Register</button>
       </div>
 
+      {tab === 'reset' ? (
+        <form className="form" onSubmit={submitReset} noValidate>
+          <h2 style={{ fontSize: '1.05rem', margin: '4px 0 0' }}>Reset your password</h2>
+          {reset.stage === 'request' ? (
+            <>
+              <p className="sub" style={{ margin: 0 }}>
+                Enter the email you registered with. We&apos;ll generate a 6-digit reset code (valid for 15 minutes).
+              </p>
+              <label htmlFor="reset-email">Email</label>
+              <input
+                id="reset-email"
+                type="email"
+                value={form.email}
+                onChange={(e) => set('email', e.target.value)}
+                autoComplete="email"
+                required
+              />
+              {error && <div className="form-msg err" role="alert">{error}</div>}
+              <button className="btn btn-primary" type="submit" disabled={busy}>
+                {busy ? 'Please wait…' : 'Get reset code'}
+              </button>
+            </>
+          ) : (
+            <>
+              <p className="sub" style={{ margin: 0 }}>
+                Enter the 6-digit code for <b>{form.email}</b>, then choose a new password (min 8 characters).
+              </p>
+              <label htmlFor="reset-code">Reset code</label>
+              <input
+                id="reset-code"
+                type="text"
+                inputMode="numeric"
+                maxLength={6}
+                value={reset.code}
+                onChange={(e) => { setReset((r) => ({ ...r, code: e.target.value.replace(/\D/g, '') })); setError(''); }}
+                autoComplete="one-time-code"
+                required
+              />
+              <label htmlFor="reset-new">New password</label>
+              <input
+                id="reset-new"
+                type="password"
+                value={reset.newPassword}
+                onChange={(e) => { setReset((r) => ({ ...r, newPassword: e.target.value })); setError(''); }}
+                autoComplete="new-password"
+                required
+              />
+              <label htmlFor="reset-confirm">Confirm new password</label>
+              <input
+                id="reset-confirm"
+                type="password"
+                value={reset.confirm}
+                onChange={(e) => { setReset((r) => ({ ...r, confirm: e.target.value })); setError(''); }}
+                autoComplete="new-password"
+                required
+              />
+              {error && <div className="form-msg err" role="alert">{error}</div>}
+              <button className="btn btn-primary" type="submit" disabled={busy}>
+                {busy ? 'Please wait…' : 'Set new password'}
+              </button>
+            </>
+          )}
+          <p className="account-switch">
+            <button type="button" className="link-btn" onClick={() => { setTab('login'); setError(''); }}>Back to log in</button>
+          </p>
+        </form>
+      ) : (
       <form className="form" onSubmit={submit} noValidate>
         {tab === 'register' && (
           <>
@@ -146,8 +281,11 @@ export default function AccountPanel({ initialSession }) {
           ) : (
             <>Already have an account? <button type="button" className="link-btn" onClick={() => { setTab('login'); setError(''); }}>Log in</button></>
           )}
+          {' '}·{' '}
+          <button type="button" className="link-btn" onClick={() => { setTab('reset'); setError(''); }}>Forgot password?</button>
         </p>
       </form>
+      )}
     </div>
   );
 }

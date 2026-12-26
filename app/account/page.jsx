@@ -25,6 +25,15 @@ export default async function AccountPage() {
         : 'Create an account to enrol your farm, or log in if you already have one.'}
     >
       <section className="section">
+        <div className="container prose" style={{ maxWidth: 760, marginBottom: 8 }}>
+          <h2 style={{ marginTop: 0 }}>Account vs Workspace — what&apos;s the difference?</h2>
+          <p>
+            <b>Your account</b> (this page) is your identity: one email and password, used everywhere.
+            <b> Your workspace</b> (<a href="/workspace">/workspace</a>) is where you work: your farms,
+            field ranking, alerts, activity log and the AI advisor. The same login opens both — you never
+            need a second password.
+          </p>
+        </div>
         <div className="container" style={{ maxWidth: 520 }}>
           <AccountPanel initialSession={session} />
         </div>

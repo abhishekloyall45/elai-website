@@ -29,8 +29,9 @@ export default async function TermsPage() {
           <h2>Accuracy &amp; limitations</h2>
           <p>
             Satellite-derived insights are model outputs. While ground-truthed since 2020, they carry inherent
-            uncertainty — cloud cover, sensor resolution and field heterogeneity all affect accuracy. ELAI is decision
-            support, not a guarantee of yield.
+            uncertainty — cloud cover, sensor resolution and field heterogeneity all affect accuracy. Optical passes
+            blocked by cloud fall back to the most recent clear observation, and alert confidence reflects the
+            freshness of the underlying imagery. ELAI is decision support, not a guarantee of yield.
           </p>
           <h2>Availability</h2>
           <p>

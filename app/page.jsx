@@ -53,7 +53,7 @@ export default async function Home() {
     mainEntity: (faqs.length ? faqs : [
       {
         question: 'What is ELAI?',
-        answer: "ELAI is the world's only end-to-end crop intelligence platform. It combines satellite crop monitoring, deep-learning yield prediction and pest & nutrient stress alerts into a single platform trusted since 2020.",
+        answer: 'ELAI is an end-to-end crop intelligence platform. It combines satellite crop monitoring, deep-learning yield prediction and pest & nutrient stress alerts into a single platform trusted since 2020.',
       },
       {
         question: 'How early does ELAI detect crop stress?',
@@ -98,7 +98,7 @@ export default async function Home() {
           <HeroCanvas />
           <div className="three-hero"><HeroField3D /></div>
           <div className="hero-content container">
-            <span className="hero-eyebrow">The only platform of its kind on Earth</span>
+            <span className="hero-eyebrow">End-to-end crop intelligence — field to fryer</span>
             <h1>{settings.hero_headline || 'more than you think…'}</h1>
             <p className="lead">{settings.hero_sub}</p>
             <div className="hero-actions">
@@ -114,7 +114,7 @@ export default async function Home() {
           <div className="marquee-track">
             {[0, 1].map((k) => (
               <span key={k}>
-                No cloudy days &nbsp;·&nbsp; Deep-learning model, ground-truthed since 2020 &nbsp;·&nbsp;
+                Cloud-aware monitoring &nbsp;·&nbsp; Deep-learning model, ground-truthed since 2020 &nbsp;·&nbsp;
                 Easy-integrate API suite &nbsp;·&nbsp; Quality proven before yield prediction &nbsp;·&nbsp;
                 One source of truth, field to fryer &nbsp;·&nbsp;
               </span>
@@ -204,8 +204,8 @@ export default async function Home() {
               <div className="reveal">
                 <p className="section-sub" style={{ marginTop: 0 }}>
                   Your private deployment of Elai — every satellite capability, tuned to your crops,
-                  your workflows and your data. The same satellite brain that watches 100K+ farms a week —
-                  re-tooled, re-branded and wired into your business.
+                  your workflows and your data. The same deep-learning engine behind 100K+ tested farm
+                  model variations — re-tooled, re-branded and wired into your business.
                 </p>
                 <div className="feature-list">
                   <div className="feature-item">

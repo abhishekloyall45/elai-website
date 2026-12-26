@@ -93,10 +93,21 @@ export default async function AppPage() {
                   ))}
                 </div>
                 <div style={{ marginTop: 28 }} className="reveal">
-                  <a href={settings.google_play_url || '#'} className="store-badge">
-                    <span aria-hidden="true" style={{ fontSize: '1.6rem' }}>▶</span>
-                    <span><span className="small">Get it on</span><span className="big">Google Play</span></span>
-                  </a>
+                  {settings.google_play_url ? (
+                    <a href={settings.google_play_url} className="store-badge" target="_blank" rel="noopener noreferrer">
+                      <span aria-hidden="true" style={{ fontSize: '1.6rem' }}>▶</span>
+                      <span><span className="small">Get it on</span><span className="big">Google Play</span></span>
+                    </a>
+                  ) : (
+                    <span className="store-badge store-badge-soon" aria-label="Google Play listing coming soon">
+                      <span aria-hidden="true" style={{ fontSize: '1.6rem' }}>▶</span>
+                      <span><span className="small">Google Play</span><span className="big">Coming soon</span></span>
+                    </span>
+                  )}
+                  <p style={{ color: 'var(--text-faint)', fontSize: '0.85rem', marginTop: 10 }}>
+                    The Android app is in store review. The web workspace works on any phone browser today —{' '}
+                    <a href="/workspace/login" style={{ color: 'var(--green)' }}>sign in here</a>.
+                  </p>
                 </div>
               </div>
             </div>
