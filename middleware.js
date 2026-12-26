@@ -58,21 +58,22 @@ export async function middleware(request) {
   const requestHeaders = new Headers(request.headers);
   requestHeaders.set('x-pathname', pathname);
 
-  if (!pathname.startsWith('/admin')) {
+  if (!pathname.startsWith('/admin') && !pathname.startsWith('/workspace')) {
     return NextResponse.next({ request: { headers: requestHeaders } });
   }
-  if (pathname === '/admin/login') {
+  if (pathname === '/admin/login' || pathname === '/workspace/login') {
     return NextResponse.next({ request: { headers: requestHeaders } });
   }
 
-  const token = request.cookies.get('elai_admin')?.value;
+  const cookieName = pathname.startsWith('/workspace') ? 'elai_customer' : 'elai_admin';
+  const token = request.cookies.get(cookieName)?.value;
   if (await verifyJwt(token)) {
     return NextResponse.next({ request: { headers: requestHeaders } });
   }
 
   const url = request.nextUrl.clone();
-  url.pathname = '/admin/login';
+  url.pathname = pathname.startsWith('/workspace') ? '/workspace/login' : '/admin/login';
   return NextResponse.redirect(url);
 }
 
-export const config = { matcher: '/admin/:path*' };
+export const config = { matcher: ['/admin/:path*', '/workspace/:path*'] };

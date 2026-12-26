@@ -76,7 +76,8 @@ export default function AccountPanel({ initialSession }) {
           {session.name ? ` (${session.name})` : ''}.
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 12, marginTop: 20 }}>
-          <a className="btn btn-primary" href="/contact">Enrol your farm</a>
+          <a className="btn btn-primary" href="/workspace">Open my workspace</a>
+          <a className="btn btn-ghost" href="/contact">Enrol your farm</a>
           <button className="btn btn-ghost" type="button" onClick={logout} disabled={busy}>
             Log out
           </button>

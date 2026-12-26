@@ -249,7 +249,7 @@ img { max-width: 100%; display: block; }
 .admin-shell > * { min-width: 0; }
 .admin-side { background: var(--bg-2); border-right: 1px solid var(--border); padding: 24px 16px; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
 .admin-side .brand { display: block; margin-bottom: 28px; padding: 0 10px; }
-.admin-nav a { display: block; padding: 11px 14px; border-radius: 10px; color: var(--text-dim); font-size: 0.95rem; margin-bottom: 4px; transition: background .2s, color .2s; }
+.admin-nav a { display: block; padding: 11px 14px; border-radius: 10px; color: var(--text-dim); font-size: 0.95rem; margin-bottom: 4px; transition: background .2s, color .2s; white-space: nowrap; }
 .admin-nav a:hover, .admin-nav a.active { background: rgba(61,220,132,0.1); color: var(--green); }
 .admin-main { padding: 32px clamp(20px, 4vw, 48px); }
 .admin-main h1 { font-size: 1.7rem; margin-bottom: 6px; }
@@ -279,6 +279,8 @@ img { max-width: 100%; display: block; }
   .admin-nav .btn-danger { margin-top: 0 !important; width: auto !important; }
   .admin-main { padding: 20px 14px; }
   .admin-main h1 { font-size: 1.4rem; }
+  .admin-table { font-size: 0.85rem; }
+  .admin-table th, .admin-table td { padding: 10px 10px; }
 }
 
 /* ---------- Responsive helpers ---------- */
