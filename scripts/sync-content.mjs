@@ -56,5 +56,40 @@ for (const [question, answer, category, order] of seed.faqs) {
   }
 }
 
-console.log(`Sync complete. Settings: ${settingCount} | Posts updated: ${postsUpdated} | Case studies updated: ${casesUpdated} | FAQs updated: ${faqsUpdated}`);
+// ---------- CMS pages (by slug) ----------
+const existingPages = new Map((await db.listPages(false)).map((p) => [p.slug, p]));
+let pagesUpdated = 0;
+for (const p of seed.pages) {
+  const current = existingPages.get(p.slug);
+  if (!current || current.body !== p.body || current.intro !== p.intro) {
+    await db.upsertPage({ ...current, ...p, id: current?.id });
+    pagesUpdated++;
+  }
+}
+
+// ---------- stats (by label) ----------
+const existingStats = await db.listStats(false);
+let statsUpdated = 0;
+for (let i = 0; i < seed.stats.length; i++) {
+  const [value, label, description] = seed.stats[i];
+  const current = existingStats.find((s) => s.label === label);
+  if (!current || current.value !== value) {
+    await db.upsertStat({ ...current, value, label, description, sort_order: i, published: 1 });
+    statsUpdated++;
+  }
+}
+
+// ---------- capabilities (by title) ----------
+const existingCaps = await db.listCapabilities(false);
+let capsUpdated = 0;
+for (let i = 0; i < seed.capabilities.length; i++) {
+  const [icon, title, description] = seed.capabilities[i];
+  const current = existingCaps.find((c) => c.title === title);
+  if (!current || current.description !== description) {
+    await db.upsertCapability({ ...current, icon, title, description, sort_order: i, published: 1 });
+    capsUpdated++;
+  }
+}
+
+console.log(`Sync complete. Settings: ${settingCount} | Posts updated: ${postsUpdated} | Case studies updated: ${casesUpdated} | FAQs updated: ${faqsUpdated} | Pages updated: ${pagesUpdated} | Stats updated: ${statsUpdated} | Capabilities updated: ${capsUpdated}`);
 await db.closePool();

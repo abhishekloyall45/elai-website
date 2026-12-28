@@ -4,6 +4,7 @@ import { chromium } from 'playwright';
 const BASE = 'http://localhost:3000';
 const PAGES = [
   '/', '/app', '/contact', '/privacy', '/terms', '/developers', '/account',
+  '/solutions', '/pricing', '/about', '/faq', '/data-security',
   '/workspace/login',
 ];
 

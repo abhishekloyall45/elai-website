@@ -21,13 +21,17 @@ export default function Footer({ settings }) {
           <div>
             <h4>Platform</h4>
             <Link href="/#impact">Impact</Link>
+            <Link href="/solutions">Crop Solutions</Link>
             <Link href="/app">The App</Link>
             <Link href="/ai-platform">AI Platform</Link>
             <Link href="/enterprise">Enterprise</Link>
+            <Link href="/pricing">Pricing</Link>
           </div>
           <div>
             <h4>Company</h4>
             <Link href="/news">What&apos;s New</Link>
+            <Link href="/about">About</Link>
+            <Link href="/data-security">Data Security</Link>
             <Link href="/contact">Contact</Link>
             <Link href="/account">My Account</Link>
             <Link href="/workspace">Workspace</Link>
